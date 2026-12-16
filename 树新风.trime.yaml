@@ -1,19 +1,26 @@
 # Trime default style settings
 # encoding: utf-8
 
-config_version: "5.6"
+config_version: "3.0"
 name: "树新风"
 author: "讲文明"
 
 #颜色
 colors:
-  ⓧ: &透明 0x00
-  ◯: &白 0xffffffff
-  ⚫: &黑 0xff000000
-  ⚫: &黑40% 0x66000000
-  ⚪: &浅灰 0xffeeeeee
-  ⚪: &中灰 0xffc9cdd8
-  🔵: &亮蓝 0xff0d80f2
+  0: &透明 0x00
+  1: &白 0xffffffff
+  2: &黑 0xff000000
+  3: &黑40% 0x66000000
+  4: &浅灰 0xffeeeeee
+  5: &中灰 0xffc9cdd8
+  6: &亮蓝 0xff0d80f2
+
+#按键样式片段（仅供 __include 引用）
+blue_key: #蓝色回车键
+  key_back_color: *亮蓝
+  hilited_key_back_color: *浅灰
+  key_text_color: *白
+  hilited_key_text_color: *黑
 
 #配色方案
 preset_color_schemes:
@@ -35,7 +42,6 @@ preset_color_schemes:
     on_key_text_color: *黑 #功能键锁定文本
     hilited_off_key_text_color: *黑 #高亮键文本
     hilited_off_key_back_color: *浅灰 #高亮键背景
-    blue_key: {key_back_color: *亮蓝, hilited_key_back_color: *浅灰, key_text_color: *白, hilited_key_text_color: *黑}
   #编码
     text_color: *亮蓝 #编码
     text_back_color: *白 #编码/浮窗背景
@@ -95,9 +101,9 @@ style:
   key_press_offset_y: 1.5 #按下纵向偏移
 #键盘
   reset_ascii_mode_on_focus_change: false #焦点变更弹起软键盘时重置 ascii_mode
-  horizontal_gap: 4 #按键间距
+  horizontal_gap: 5 #按键间距
   vertical_gap: 5 #按键行距
-  keyboard_height: 250 #锁定键盘高度
+  keyboard_height: 245 #锁定键盘高度
   keyboard_height_land: 200 #锁定横屏键盘高度
   keyboard_padding_bottom: 18 #竖屏底边距
   keyboard_padding_land_bottom: 10 #横屏底边距
@@ -146,7 +152,7 @@ tool_bar:
   button_font: [iconfont.ttf] #按钮字体
   back_style: "ic@menu-left" #返回按钮样式
 #左侧固定主按钮
-  primary_button: 
+  primary_button:
     background:  #背景样式设置
       type: rectangle #高亮形状(可选:circle|rectangle)
       corner_radius: 40 #圆角半径
@@ -163,96 +169,62 @@ tool_bar:
     size: [53, 40] #视图组件整体宽高
     action: menu_keyboard #按钮点击事件
     long_press_action: Settings #按钮长按事件
+
 #隐藏键盘
   hide: &hide
-    background:
-      type: {__include: /tool_bar/primary_button/background/type} #跟随主按钮背景高亮形状
-      corner_radius: {__include: /tool_bar/primary_button/background/corner_radius} #跟随主按钮背景圆角
-      highlight: {__include: /tool_bar/primary_button/background/highlight} #跟随主按钮背景高亮
-      vertical_inset: {__include: /tool_bar/primary_button/background/vertical_inset}#垂直内缩
-      vertical_inset: 6 #垂直方向内缩量
-      horizontal_inset: 8 #水平方向内缩量
-    foreground:
-      style: "ic@menu-down"
-      font_size: 17
+    background: 
+      __include: /tool_bar/primary_button/background
+    horizontal_inset: 8
+    foreground: {style: "ic@menu-down", font_size: 17}
     size: [43, 40]
     action: Hide
 #符号&扩展符号
   yingfu: &yingfu
-    background:
-      type: {__include: /tool_bar/primary_button/background/type} #跟随主按钮背景高亮形状
-      corner_radius: {__include: /tool_bar/primary_button/background/corner_radius} #跟随主按钮背景圆角
-      highlight: {__include: /tool_bar/primary_button/background/highlight} #跟随主按钮背景高亮
-      vertical_inset: {__include: /tool_bar/primary_button/background/vertical_inset}#垂直内缩
-    foreground:
-      style: ""
-      font_size: 21
+    background: 
+      __include: /tool_bar/primary_button/background
+    foreground: {font_size: 21}
     action: liquid_keyboard_ascii
     long_press_action: Keyboard_symbols
 #剪贴板
   clip: &clip
-    background:
-      type: {__include: /tool_bar/primary_button/background/type} #跟随主按钮背景高亮形状
-      corner_radius: {__include: /tool_bar/primary_button/background/corner_radius} #跟随主按钮背景圆角
-      highlight: {__include: /tool_bar/primary_button/background/highlight} #跟随主按钮背景高亮
-      vertical_inset: {__include: /tool_bar/primary_button/background/vertical_inset}#垂直内缩
-    foreground:
-      style: ""
-      font_size: 21
+    background: 
+      __include: /tool_bar/primary_button/background
+    foreground: {font_size: 21}
     action: clipboard_window
-    long_press_action: favorites
+    long_press_action: draft
 #恢复
   redo: &redo
-    background:
-      type: {__include: /tool_bar/primary_button/background/type} #跟随主按钮背景高亮形状
-      corner_radius: {__include: /tool_bar/primary_button/background/corner_radius} #跟随主按钮背景圆角
-      highlight: {__include: /tool_bar/primary_button/background/highlight} #跟随主按钮背景高亮
-      vertical_inset: {__include: /tool_bar/primary_button/background/vertical_inset}#垂直内缩
-    foreground:
-      style: ""
-      font_size: 20
+    background: 
+      __include: /tool_bar/primary_button/background
+    foreground: {font_size: 20}
     action: redo
 #撤消
   undo: &undo
-    background:
-      type: {__include: /tool_bar/primary_button/background/type} #跟随主按钮背景高亮形状
-      corner_radius: {__include: /tool_bar/primary_button/background/corner_radius} #跟随主按钮背景圆角
-      highlight: {__include: /tool_bar/primary_button/background/highlight} #跟随主按钮背景高亮
-      vertical_inset: {__include: /tool_bar/primary_button/background/vertical_inset}#垂直内缩
-    foreground:
-      style: ""
-      font_size: 20
+    background: 
+      __include: /tool_bar/primary_button/background
+    foreground: {font_size: 20}
     action: undo
 #键盘布局&方案菜单
   layout: &layout
-    background:
-      type: {__include: /tool_bar/primary_button/background/type} #跟随主按钮背景高亮形状
-      corner_radius: {__include: /tool_bar/primary_button/background/corner_radius} #跟随主按钮背景圆角
-      highlight: {__include: /tool_bar/primary_button/background/highlight} #跟随主按钮背景高亮
-      vertical_inset: {__include: /tool_bar/primary_button/background/vertical_inset}#垂直内缩
-    foreground:
-      style: ""
-      font_size: 23
+    background: 
+      __include: /tool_bar/primary_button/background
+    foreground: {font_size: 23}
     action: Keyboard_layout
     long_press_action: Menu
 #中/英切换
   toggle: &toggle
-    background:
-      type: {__include: /tool_bar/primary_button/background/type} #跟随主按钮背景高亮形状
-      corner_radius: {__include: /tool_bar/primary_button/background/corner_radius} #跟随主按钮背景圆角
-      highlight: {__include: /tool_bar/primary_button/background/highlight} #跟随主按钮背景高亮
-      vertical_inset: {__include: /tool_bar/primary_button/background/vertical_inset}#垂直内缩
-    foreground:
-      style: "\uE076"
-      font_size: 23
+    background: 
+      __include: /tool_bar/primary_button/background
+    foreground: {style: "\uE076", font_size: 23}
     action: Keyboard_ascii
+
 #右侧按钮列表（从右向左排列）
   buttons: [*hide, *yingfu, *clip, *redo, *undo, *layout, *toggle]
 
 #液态键盘
 liquid_keyboard:
   row: 6              #每屏最多显示多少行按键
-  row_land: 5         #横屏每屏最多显示多少行按键
+  row_land: 8         #横屏每屏最多显示多少行按键
   key_height: 40      #按键高度
   key_height_land: 40 #横屏模式按键高度
   single_width: 69    #single类型的按键宽度#
@@ -266,14 +238,14 @@ liquid_keyboard:
       - liquid_keyboard_tabs
       - liquid_keyboard_backspace
       - liquid_keyboard_return
-  keyboards: [ascii, cn, unit, math, ordinal, pinyin, symbol, script_symbols, grease, rusa, yinbiao, symbollist, tabs]  #tab列表
+  keyboards: [ascii, cn, unit, math, ordinal, pinyin, symbol, script_symbols, grease, rusa, yinbiao, symbollist, tabs]
   tabs:
     name: 更多
     type: TABS
-  math:   #tab名称
+  math:
     type: SINGLE
     name: 数学
-    keys: "≈＝≠≌<>≤≥≡()[]{}-+±×*/÷&∥%‰‱°′″∫∮∯∬∭∰∞∑∧∏∈∵∴⊥∝∨∪•√〒∝∽∈∩∧⊙⌒∥∟∣∂∆∞≌∉∪∨⊕⊿⊥∠∫∬∭"  #tab中的按键列表
+    keys: "≈＝≠≌<>≤≥≡()[]{}-+±×*/÷&∥%‰‱°′″∫∮∯∬∭∰∞∑∧∏∈∵∴⊥∝∨∪•√〒∝∽∈∩∧⊙⌒∥∟∣∂∆∞≌∉∪∨⊕⊿⊥∠∫∬∭"
   ascii:
     type: SINGLE
     name: 英文
@@ -282,7 +254,6 @@ liquid_keyboard:
     type: SINGLE
     name: 中文
     keys: [；, ：, 、, ·, ……, ——, “, ”, ‘, ’, （, ）, 《, 》, 【, 】, ［, ］, ｛, ｝, 「, 」, 『, 』]
-
   symbol:
     name: 特殊
     type: SINGLE
@@ -363,11 +334,11 @@ preset_keyboards:
       - {click: m, long_click: "-", width: 11}
       - {click: BackSpace, swipe_up: Escape, swipe_down: Delete, swipe_left: Clear, width: 15}
     #第四行
-      - {click: Keyboard_number, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Translation], width: 15}
+      - {click: Keyboard_number, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 15}
       - {click: ",", label: " ，️", swipe_up: "?", width: 12}
       - {click: space, hint: 中, key_hint_offset_x: 75, swipe_up: Up, swipe_down: Down, swipe_left: Left, swipe_right: Right, width: 46}
       - {click: ".", label: " 。", swipe_up: "!", width: 12}
-      - {click: Return, popup: [Theme_settings, Deploy], width: 15, __include: /preset_color_schemes/default/blue_key}
+      - {click: Return, popup: [Theme_settings, set_theme], width: 15, __include: /blue_key}
     name: "26键默认布局"
 
   ascii:
@@ -397,7 +368,7 @@ preset_keyboards:
       - {click: o, label: "O   P", long_click: "、", swipe_right: p, swipe_down: 5, key_text_size: 22}
     #第二行
       # - {width: 5}
-      - {click: Left, popup: [Pin, Forward], width: 5, key_back_color: *透明, key_border: 0, key_border: 0}
+      - {click: Left, popup: [Pin, Forward], width: 5, key_back_color: *透明, key_border: 0}
       - {click: a, label: "A   S", long_click: "(){Left}", swipe_right: s, swipe_down: 6, width: 18, key_text_size: 22}
       - {click: d, label: "D   F", long_click: "@", swipe_up: Date, swipe_right: f, swipe_down: 7, width: 18, key_text_size: 22}
       - {click: g, label: "G   H", long_click: '"', swipe_right: h, swipe_down: 8, width: 18, key_text_size: 22}
@@ -413,11 +384,11 @@ preset_keyboards:
       - {click: m, long_click: select_all, swipe_up: Page_Down, swipe_down: Page_Up, width: 16, key_symbol_offset_x: 21}
       - {click: BackSpace, swipe_up: Escape, swipe_down: Delete, swipe_left: Clear, width: 16}
     #第四行
-      - {click: Keyboard_number, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Translation], width: 14}
+      - {click: Keyboard_number, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 14}
       - {click: ",", label: " ，️", swipe_up: "?", width: 14, key_text_size: 18}
-      - {click: space, width: 42}
+      - {click: space, swipe_up: Keyboard_floating, width: 42}
       - {click: ".", label: " 。", swipe_up: "!", width: 14, key_text_size: 18}
-      - {click: Return, popup: [Theme_settings, Deploy], width: 16, __include: /preset_color_schemes/default/blue_key}
+      - {click: Return, popup: [Theme_settings, set_theme,Keyboard_floating], width: 16, __include: /blue_key}
     name: "五笔86双键"
 
   pinyin_jiugong:
@@ -434,13 +405,13 @@ preset_keyboards:
       - {click: 1, label: "分词", long_click: "]", composing: delimiter}
       - {click: 2, label: abc, long_click: "'"}
       - {click: 3, label: def, long_click: "`"}
-      - {click: Mode_switch0, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Translation], width: 17}
+      - {click: Mode_switch0, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 17}
     #第二行
       - {click: "-", long_click: "=", width: 17, key_symbol_offset_x: 20}
       - {click: 4, label: ghi, long_click: Home}
       - {click: 5, label: jkl, long_click: select_all}
       - {click: 6, label: mno, long_click: End}
-      - {click: Shift_L, long_click: Shift_L, label_symbol: " ", swipe_up: RepeatCommit, swipe_down: Shift_L2, width: 17}
+      - {click: Shift_L, long_click: Shift_L, label_symbol: " ", swipe_up: RepeatCommit, width: 17}
     #第三行
       - {click: "/", long_click: "\\", width: 17, key_symbol_offset_x: 20}
       - {click: 7, label: pqrs, long_click: copy}
@@ -452,7 +423,7 @@ preset_keyboards:
       - {click: ".", label: " 。", popup: [Forward, Backward], swipe_up: "!"}
       - {click: space, swipe_up: Up, swipe_down: Down, key_text_size: 15}
       - {click: 0, popup: ["{}{Left}", "(){Left}", "[]{Left}"]}
-      - {click: Return, popup: [Theme_settings, Deploy], width: 17, __include: /preset_color_schemes/default/blue_key}
+      - {click: Return, popup: [Theme_settings, set_theme], width: 17, __include: /blue_key}
     name: "拼音九宫"
 
   number:
@@ -483,7 +454,6 @@ preset_keyboards:
     vertical_gap: 8
     key_text_offset_y: -5
     lock: false
-    navbar: true
     keys: 
       - {width: 100, height: 3}
       - {width: 3.5}
@@ -601,6 +571,7 @@ preset_keys:
   RepeatCommit: {label: "\uE18A", command: commit, option: "%1$s"} #重拨
 
 #切换键盘
+  Keyboard_floating: {label: "\uE1C3", send: FUNCTION, command: floating_keyboard}
   Keyboard_layout: {label: "\uE101", functional: false, send: Eisu_toggle, select: layout}
   Keyboard_pinyin_jiugong: {label: "\uE10E", functional: false, send: Eisu_toggle, select: pinyin_jiugong}
   Keyboard_wubi86_double_key: {label: "\uE10D", functional: false, send: Eisu_toggle, select: wubi86_double_key}
@@ -622,6 +593,7 @@ preset_keys:
   menu_keyboard: {label: "\uE03E", send: FUNCTION, command: menu_keyboard}
   clipboard_window: {label: "\uE099", send: FUNCTION, command: "clipboard_window", option: '0'} #0剪贴板
   favorites: {label: "\uE099", send: FUNCTION, command: "clipboard_window", option: '1'} #1收藏夹
+  draft: {label: "\uE1A9", send: FUNCTION, command: "clipboard_window", option: '2'} #2草稿箱
   hide_key_symbol: {label: 上符开关, send: FUNCTION, command: switch_hide_key_symbol}
   hide_key_hint: {label: 下符开关, send: FUNCTION, command: switch_hide_key_hint}
 
@@ -661,7 +633,7 @@ preset_keys:
   ChineseDate: {label: '农历', send: FUNCTION, command: date, option: 'zh_CN@calendar=chinese'}
   Date: {label: 日期, send: FUNCTION, command: date, option: "yyyy年MM月dd日"}
   Time: {label: 時間, send: FUNCTION, command: date, option: "HH:mm"}
-  TrimeApp: {label: "\uE03E", send: FUNCTION, command: run, option: "com.osfans.trime"} #運行程序: run 包名
+  TrimeApp: {label: "\uE03E", send: FUNCTION, command: run, option: "com.osfans.trime.tree"} #運行程序: run 包名
   TrimeCmp: {label: 組件, send: FUNCTION, command: run, option: "com.osfans.trime/.ui.main.PrefMainActivity"} #運行程序指定組件: run 包名/組件名
   TrimeWiki: {command: run, label: "\uE11B", option: "https://github.com/osfans/trime/wiki/Theme-Configuration-(New)", send: FUNCTION} #trime详解
   Homepage: {label: "\uE5F3", send: FUNCTION, command: run, option: "https://github.com/osfans/trime"} #查看主页
@@ -685,8 +657,7 @@ preset_keys:
   # Meituan: {label: "\uE641", send: FUNCTION, command: run, option: "com.sankuai.meituan.takeoutnew"} #美团
   # Taobao: {label: "\uE642", send: FUNCTION, command: run, option: "com.taobao.taobao"} 
   zitie: {label: "\uE06A", send: FUNCTION, command: run, option: "https://zitief37ffc6faa.app.workbuddy.host/zitie/index.html?v=1790926523796"}
-  huibao: {label: "\uE05F", send: FUNCTION, command: run, option: "https://aca04846fe96057ba.app.workbuddy.host"}
-  Translation: {label: "\uE62E", send: FUNCTION, command: run, option: "https://a327cb709a2e55a18.app.workbuddy.host"}
+  huibao: {label: "\uE05F", send: FUNCTION, command: run, option: "https://aca04846fe96057ba.app.workbuddy.host/?sharecode=Y56FUZ5YW3"}
   
 #扩展符号
   符号: {text: '{Escape}/fh', label: 符号, functional: false}
