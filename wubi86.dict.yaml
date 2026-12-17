@@ -7,8 +7,8 @@ name: wubi86
 version: "1.0"
 sort: by_weight   #按照词频排序
 # sort: original     #按照码表顺序
-# import_tables:    #加载外部码表
-  # - user         #自造词库
+import_tables:    #加载外部码表
+  - user         #自造词库
 columns:         #定义码表
   - text         #文本
   - code        #码
@@ -33745,16 +33745,14 @@ encoder:         #造词规则
 免	qkqb	11
 名角	qkqe	294
 鸲	qkqg	11
-逸乐	qkqi	307
-名句	qkqk	306
+名句	qkqk	106
 勉	qkql	11
 逸	qkqp	11
 够	qkqq	11
 锅铲	qkqu	142
 兔	qkqy	11
-免掉	qkrh	297
 免提	qkrj	237
-钟摆	qkrl	852
+钟摆	qkrl	152
 铝制	qkrm	186
 名气	qkrn	384
 名手	qkrt	162
@@ -33786,13 +33784,9 @@ encoder:         #造词规则
 名门	qkuy	376
 名媛	qkve	231
 名妓	qkvf	131
-名录	qkvi	513
-钟馗	qkvu	456
+钟馗	qkvu	156
 够戗	qkwb	410
-名优	qkwd	314
 名儒	qkwf	218
-名企	qkwh	349
-名位	qkwu	696
 名分	qkwv	218
 名人	qkww	629
 免费	qkxj	889
@@ -33800,7 +33794,7 @@ encoder:         #造词规则
 免试	qkya	182
 句读	qkyf	245
 名店	qkyh	409
-名为	qkyl	501
+名为	qkyl	101
 银川市	qkym	110
 名望	qkyn	191
 名词	qkyn	419
@@ -48368,7 +48362,7 @@ encoder:         #造词规则
 瓮中之鳖	wkpu	110
 保安	wkpv	524
 保鲜	wkqg	372
-促销	wkqi	665
+促销	wkqi	500
 侃	wkqn	11
 保镖	wkqs	329
 保留	wkqy	714

@@ -41,7 +41,6 @@ engine:    #引擎
   processors:           #处理各类按键消息
     - ascii_composer   #处理西文模式及中西切换
     - lua_processor@*super_sequence*P  #手动调频
-    # - lua_processor@Submit_text  #手动加词
     - recognizer       #与matcher搭配处理符合特定规则的输入码，如网址反查等标签
     - key_binder      #按键定义
     - speller   #拼写处理器，接受字符按键编辑输入
@@ -52,16 +51,15 @@ engine:    #引擎
   segmentors:           #识别不同内容类型，将输入码分段并加上tag
     - ascii_segmentor   #标识西文段落字母直接上屏
     - matcher   #配合recognizer标识符合特定规则的段落，如网址、反查等加上特定tag
+    - affix_segmentor@wubi_add_sym   #引导造词
     - abc_segmentor     #标识常规文字段落加上"abc"tag
     - punct_segmentor   #标识句读段落[键入标点符号用]加上"punct"tag
     - fallback_segmentor  #标识其他未标识段落
-    - affix_segmentor@wubi_add_sym   #引导造词
   translators:             #翻译编码段为候选文字
     - punct_translator   #配合punct_segmentor转换标点符号
     - reverse_lookup_translator   #反查翻译器
     - script_translator   #音节码表翻译器（双键调频需用）
     - table_translator   #码表翻译器（模糊键无法调频，此项禁用时翻译器多项配置将失效）
-    # - lua_table_translator@Submit_text 
   filters:                #过滤器
     # - lua_filter@*chars_filter       #字符集过滤
     - lua_filter@*wubi_add*func     #上屏写词
@@ -72,12 +70,12 @@ engine:    #引擎
     - uniquifier        #过滤重复候选
 
 speller:                    #拼写处理器
-  alphabet: yxwvutsrqponmlkjihgfedcba #输入码
+  alphabet: yxwvutsrqponmlkjihgfedcba/ #输入码
   auto_clear: max_length   #自动清除空码
   delimiter: " '"           #音节(编码)分隔符
   max_code_length: 4     #最大码长，超过上屏
-  # auto_select: true        #四码首选上屏
-  # auto_select_unique_candidate: true #无重码自动上屏
+  auto_select: true        #四码首选上屏
+  auto_select_unique_candidate: true #无重码自动上屏
   algebra:                #拼写运算规则
     - derive/w/q/
     - derive/r/e/
@@ -112,6 +110,7 @@ translator:                     #编码翻译器
   # comment_format:
     # - xform|~||       #去除逐码提示前的~
     # - xform|.*||       #清空编码提示
+  tags: [abc, wubi_add_sym]
 
 # custom_phrase:
   # dictionary: ""
@@ -146,8 +145,8 @@ simplifier:                  #用字转换
 
 wubi_add_sym:
   tag: wubi_add_sym
-  prefix: "##"
-  tips: "〔造词〕"
+  prefix: "/"
+  tips: 〔造〕
 
 punctuator:                 #特殊字符
   import_preset: symbols
@@ -163,6 +162,7 @@ recognizer:         #处理特定规则的输入码
   import_preset: default
   patterns:
     reverse_lookup: "^z[a-z]*$"
+    wubi_add_sym: "^/[a-z]{0,4}$"   #引导造词：/ + 1~4 位五笔码
     punct: '^/([0-9]0?|[A-Za-z]+)$' #配合symbols
     uppercase: ""   # 禁用大写识别(大写直接上屏)
     # lowercase: ""   # 禁用小写识别
