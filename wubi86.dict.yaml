@@ -7,8 +7,8 @@ name: wubi86
 version: "1.0"
 sort: by_weight   #按照词频排序
 # sort: original     #按照码表顺序
-import_tables:    #加载外部码表
-  - user         #自造词库
+# import_tables:    #加载外部码表
+  # - user         #自造词库
 columns:         #定义码表
   - text         #文本
   - code        #码
@@ -6199,6 +6199,7 @@ encoder:         #造词规则
 医德	attf	130
 医生	attg	621
 医务	attl	331
+草稿箱	atts	110
 医科	attu	431
 攻入	atty	161
 医疗	atub	695
@@ -10755,12 +10756,11 @@ encoder:         #造词规则
 布尔什维克	dqwd	110
 确保	dqwk	683
 成名作	dqwt	110
-有钱人	dqww	110
 砍	dqwy	11
 确信	dqwy	272
-爽约	dqxq	440
+爽约	dqxq	140
 历久弥新	dqxu	110
-鸪	dqyg	11
+鸪	dqyg	10
 有错就改	dqyn	110
 三角恋	dqyo	110
 爽朗	dqyv	218
@@ -11478,7 +11478,7 @@ encoder:         #造词规则
 肥厚	ecdj	151
 肥肠	ecen	375
 肥胖	eceu	395
-胎动	ecfc	496
+胎动	ecfc	106
 盈亏	ecfn	233
 胎教	ecft	371
 肥水	ecii	149
@@ -12219,7 +12219,7 @@ encoder:         #造词规则
 腹	etjt	11
 胳	etkg	11
 服务器	etkk	110
-用品	etkk	363
+用品	etkk	110
 服务员	etkm	110
 用车	etlg	395
 用力	etlt	467
@@ -27855,12 +27855,11 @@ encoder:         #造词规则
 刚要	mqsv	283
 峁	mqtb	10
 网盘	mqte	705
-见得	mqtj	302
 见血	mqtl	136
 风向	mqtm	267
 网管	mqtp	416
 风筝	mqtq	334
-购物	mqtr	120
+购物	mqtr	705
 风箱	mqts	285
 见笑	mqtt	223
 购入	mqty	246
@@ -27894,7 +27893,7 @@ encoder:         #造词规则
 风纪	mqxn	522
 网络	mqxt	112
 风度	mqya	354
-风衣	mqye	587
+风衣	mqye	287
 见诸	mqyf	154
 见证	mqyg	477
 网店	mqyh	445
@@ -28189,7 +28188,7 @@ encoder:         #造词规则
 肉丝	mwxx	176
 内讧	mwya	105
 岭	mwyc	11
-内衣	mwye	508
+内衣	mwye	608
 崔	mwyf	11
 肉店	mwyh	672
 内应	mwyi	193
@@ -29759,24 +29758,17 @@ encoder:         #造词规则
 买饭	nuqn	566
 飞镖	nuqs	136
 飞鸟	nuqy	298
-飞报	nurb	153
 改头换面	nurd	110
-翌年	nurh	268
-飞泉	nuri	286
+翌年	nurh	168
 心慈手软	nurl	110
 飞舞	nurl	333
-习气	nurn	658
-屏气	nurn	408
 飞扬	nurn	464
 飞抵	nurq	116
 飞逝	nurr	159
-飞掠	nury	634
 买票	nusf	243
-买醉	nusg	480
+买醉	nusg	180
 收音机	nusm	110
 飞机	nusm	569
-买楼	nuso	120
-飞檐	nusq	659
 飞升	nuta	159
 飞船	nute	328
 飞行	nutf	524
@@ -35339,7 +35331,7 @@ encoder:         #造词规则
 抬腿	rcev	102
 把脉	rcey	181
 白驹过隙	rcfb	110
-反动	rcfc	345
+反动	rcfc	445
 抬起	rcfh	325
 择	rcfh	11
 反击	rcfm	386
@@ -37694,7 +37686,7 @@ encoder:         #造词规则
 括号	rtkg	318
 手足	rtkh	318
 插足	rtkh	297
-插口	rtkk	158
+插口	rtkk	100
 拖车	rtlg	153
 托架	rtlk	104
 手边	rtlp	192
@@ -38020,18 +38012,19 @@ encoder:         #造词规则
 扫除	rvbw	202
 势能	rvce	207
 热能	rvce	292
+扫码	rvdc	500
 挚友	rvdc	177
 挪威	rvdg	125
 热泵	rvdi	122
 势如破竹	rvdt	110
-势态	rvdy	782
+势态	rvdy	q82
 垫脚	rvef	170
 挚爱	rvep	259
 热爱	rvep	529
 挪用	rvet	343
 扫地	rvfb	211
 挪	rvfb	11
-挪动	rvfc	115
+挪动	rvfc	495
 垫款	rvff	251
 热土	rvff	264
 挪走	rvfh	237
@@ -38041,13 +38034,11 @@ encoder:         #造词规则
 搜索	rvfp	167
 执教	rvft	244
 招考	rvft	375
-扫雪	rvfv	127
+扫雪	rvfv	495
 抛开	rvga	313
-挪开	rvga	683
-抛到	rvgc	212
-招致	rvgc	268
+挪开	rvga	183
 热天	rvgd	198
-热敷	rvge	685
+热敷	rvge	185
 抛球	rvgf	144
 执政	rvgh	410
 抛下	rvgh	213
@@ -38537,13 +38528,13 @@ encoder:         #造词规则
 抗旱	ryjf	259
 掂量	ryjg	313
 挤	ryjh	11
-抗日	ryjj	423
-护照	ryjv	351
-掠影	ryjy	300
+抗日	ryjj	100
+护照	ryjv	151
+掠影	ryjy	100
 攘	ryke	11
 摔跤	rykh	318
-摇旗呐喊	rykk	110
 播放器	rykk	110
+摇旗呐喊	rykk	100
 擅	rylg	11
 护罩	rylh	768
 撤回	rylk	331
@@ -41700,7 +41691,7 @@ encoder:         #造词规则
 处长	thta	317
 延长	thta	516
 怎么	thtc	517
-自私	thtc	351
+自私	thtc	510
 自知	thtd	350
 自筹	thtd	218
 算盘	thte	229
@@ -41753,8 +41744,8 @@ encoder:         #造词规则
 延绵	thxr	156
 自缢	thxu	453
 自给	thxw	200
-自编	thxy	298
-自弃	thyc	370
+自编	thxy	118
+自弃	thyc	170
 算计	thyf	204
 自主	thyg	698
 片剂	thyj	195
@@ -44520,7 +44511,6 @@ encoder:         #造词规则
 竟成	ujdn	251
 竟达	ujdp	449
 意愿	ujdr	428
-韵脚	ujef	298
 彰	ujet	11
 音域	ujfa	203
 郸	ujfb	11
@@ -48786,7 +48776,7 @@ encoder:         #造词规则
 低保	wqwk	252
 佝偻	wqwo	461
 爷爷	wqwq	495
-爸爸	wqwq	539
+爸爸	wqwq	495
 你们	wqwu	734
 爷们	wqwu	188
 低分	wqwv	164
@@ -49555,7 +49545,7 @@ encoder:         #造词规则
 从军	wwpl	127
 任人宰割	wwpp	110
 坐牢	wwpr	198
-份额	wwpt	481
+份额	wwpt	181
 从实	wwpu	377
 从容	wwpw	375
 偷窃	wwpw	222
@@ -49563,8 +49553,8 @@ encoder:         #造词规则
 人氏	wwqa	116
 坐镇	wwqf	176
 价钱	wwqg	726
-人名	wwqk	462
-众多	wwqq	620
+人名	wwqk	162
+众多	wwqq	220
 人犯	wwqt	248
 从犯	wwqt	204
 偷摸	wwra	403
@@ -49575,7 +49565,7 @@ encoder:         #造词规则
 保健操	wwrk	110
 人气	wwrn	721
 俗气	wwrn	152
-偷换	wwrq	700
+偷换	wwrq	100
 偷偷摸摸	wwrr	110
 偷拍	wwrr	554
 人手	wwrt	401
@@ -52244,7 +52234,7 @@ encoder:         #造词规则
 主管	ygtp	657
 证物	ygtr	369
 变速箱	ygts	110
-评委	ygtv	352
+评委	ygtv	552
 语系	ygtx	162
 证券	ygud	234
 评判	ygud	311
