@@ -1,7 +1,7 @@
--- 双键方案：## 引导造词（上屏事件版，适配 wubi86_double_key）
+-- 双键方案：/ 引导造词（上屏事件版，适配 wubi86_double_key）
 --
 -- 用法：
---   输入 ## + 五笔候选 → 上屏（空格/回车/点候选均可）时，
+--   输入 / + 五笔候选 → 上屏（空格/回车/点候选均可）时，
 --   按词典 encoder 规则把刚上屏的词拼出整词编码，追加写入 user.dict.yaml。
 --
 -- 挂载：
@@ -10,7 +10,7 @@
 --   配置段:
 --     wubi_add_sym:
 --       tag: wubi_add_sym
---       prefix: "##"
+--       prefix: "/"
 --
 -- 词典加载：
 --   在 wubi86.dict.yaml 头部启用 import_tables: - user
@@ -18,7 +18,7 @@
 
 local M = {}
 
-local PREFIX = "##"
+local PREFIX = "/"
 local MAX_LEN = 10                 -- 与方案 max_phrase_length 对齐
 local DEFAULT_WEIGHT = 100000000
 local LOG_ENABLED = false          -- 调试期开启，日志写在用户目录/wubi_add.log
@@ -248,7 +248,7 @@ end
 function M.commit_handler(ctx)
   if not ctx then return end
   local raw_input = ctx.input or ""
-  if raw_input:sub(1, #PREFIX) ~= PREFIX then return end       -- 不是 ## 引导
+  if raw_input:sub(1, #PREFIX) ~= PREFIX then return end       -- 不是 / 引导
   local ok, word = pcall(function() return ctx:get_commit_text() end)
   if not ok or not word or word == "" then
     log("SKIP 无上屏文本 input=" .. raw_input)
