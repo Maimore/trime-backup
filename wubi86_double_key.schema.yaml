@@ -16,35 +16,32 @@ schema:
     # - wanxiang_charset      #字符集过滤依赖方案
 
 switches:
-  # - name: ascii_mode       #中西转换开关
-    # states: [中, 西]
-    # reset: 0
+  - name: ascii_mode       #中西转换开关
+    states: [中, 西]
+    reset: 0
   - name: full_shape         #全半角符号开关
     states: [半, 全]
   - name: ascii_punct        #中西标点转换
     states: [。，, .,]
   - name: zh_trad           #繁体字滤镜
     states: [简, 繁]
+  - name: _linear            #候选滑动方向
+    states: [纵, 横]
+    reset: 1
+  - name: 86wubi_spelling   #拆分提示开关
+    states: [入, 八]
+    reset: 0
   # - name: charset_filter     #常用字滤镜
     # states: [常, 扩]
     # reset: 0
-  - name: _linear            #影响滑动候选
-    states: [纵, 横]
-    reset: 1
-  - name: _hide_key_symbol  #长按符号开关
-    send: Mode_switch
-    states: [卡, 下]
-  - name: _hide_key_hint    #助记符号开关
-    send: Mode_switch
-    states: [卡, 上]
-  - name: 86wubi_spelling   #拆分提示开关
-    states: [根, 艮️]
-    reset: 0
+  # - name: _keyboard_last  #键盘轮换开关 不好用
+    # states: [一, 二]
 
 engine:    #引擎
   processors:           #处理各类按键消息
     - ascii_composer   #处理西文模式及中西切换
     - lua_processor@*super_sequence*P  #手动调频
+    # - lua_processor@Submit_text  #手动加词
     - recognizer       #与matcher搭配处理符合特定规则的输入码，如网址反查等标签
     - key_binder      #按键定义
     - speller   #拼写处理器，接受字符按键编辑输入
@@ -64,8 +61,10 @@ engine:    #引擎
     - reverse_lookup_translator   #反查翻译器
     - script_translator   #音节码表翻译器（双键调频需用）
     - table_translator   #码表翻译器（模糊键无法调频，此项禁用时翻译器多项配置将失效）
+    # - lua_table_translator@Submit_text 
   filters:                #过滤器
     # - lua_filter@*chars_filter       #字符集过滤
+    - lua_filter@*short_code_filter    #过滤未达到当前输入码长的短码残留
     - lua_filter@*super_sequence*F   #手动调频
     - simplifier         #用字转换
     - simplifier@86wubi_spelling
@@ -91,19 +90,21 @@ speller:                    #拼写处理器
     - derive/x/z/
     - derive/v/c/
     - derive/n/b/
-       #共键配置
+    # - xlit/qwertyuiopasdfghjkzxcvbn/qqeettuuooaaddggjjxxccbb
+
 translator:                     #编码翻译器
   dictionary: wubi86          #翻译器调取词典
   prism: wubi86_double_key
   dynamic_frequency: true     #动态调频
-  enable_completion: false     #逐码提示
+  enable_completion: false     #自动补全
   enable_charset_filter: true    #字符集过滤
   enable_sentence: false        #自动造句(太极开关)
   enable_encoder: true        #自动造词
   encode_commit_history: true #对上屏词自动成词
   enable_user_dict: false       #用户词典
   db_class: tabledb  #开启后生成*.txt,无法使用同步
-  max_phrase_length: 4          #最大自动成词长度
+  max_phrase_length: 10      #最大自动成词长度
+  inorder: false               #候选顺序排列(true=original, false=by_weight)
   disable_user_dict_for_patterns:  #动态禁用用户词典
     - "^z.*$"
     # - "^[a-y]{1,3}$"        #单字不调频
@@ -111,11 +112,19 @@ translator:                     #编码翻译器
     # - xform|~||       #去除逐码提示前的~
     # - xform|.*||       #清空编码提示
 
+# custom_phrase:
+  # dictionary: ""
+  # user_dict: custom_phrase/custom_phrase_zrm
+  # db_class: stabledb
+  # enable_completion: false
+  # enable_sentence: false
+  # initial_quality: 100000
+
 reverse_lookup:             #反查翻译器
   dictionary: pinyin         #反查码表
   prefix: "z"
   suffix: "'"
-  tips: 〔拼音〕
+  tips: 〔拼〕
   preedit_format:
     - xform/([nl])v/$1ü/
     - xform/([nl])ue/$1üe/
@@ -147,7 +156,7 @@ key_binder:                #按键定义
 recognizer:         #处理特定规则的输入码
   import_preset: default
   patterns:
-    reverse_lookup: "^z[a-z]*'?$"
+    reverse_lookup: "^z[a-z]*$"
     punct: '^/([0-9]0?|[A-Za-z]+)$' #配合symbols
     uppercase: ""   # 禁用大写识别(大写直接上屏)
     # lowercase: ""   # 禁用小写识别

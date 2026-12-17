@@ -71,7 +71,8 @@ fallback_colors: #后备配色
 style:
 #候选
   candidate_text_size: 20 #候选字号
-  candidate_padding: 17 #候选项内边距
+  candidate_padding: 10 #候选项内边距
+  candidate_margin: 10 #候选项外边距
   candidate_spacing: 0.5 #候选间隔线宽
   candidate_view_height: 25 #候选区高度
   candidate_corner_radius: 14 #候选项圆角半径
@@ -150,7 +151,7 @@ window:
 tool_bar:
   button_spacing: 14 #按钮间距
   button_font: [iconfont.ttf] #按钮字体
-  back_style: "ic@menu-left" #返回按钮样式
+  back_style: "ic@arrow-left" #返回按钮样式
 #左侧固定主按钮
   primary_button:
     background:  #背景样式设置
@@ -159,14 +160,14 @@ tool_bar:
       normal: *透明 #正常状态背景颜色
       highlight: *浅灰 #高亮状态背景色
       vertical_inset: 6 #垂直方向内缩量
-      horizontal_inset: 10 #水平方向内缩量
+      horizontal_inset: 0 #水平方向内缩量
     foreground:  #前景内容设置
       style: "" #（内置图标以ic@开头）前景样式为空，将显示为 action 的 label
       # normal: *黑 #正常状态前景色
       # highlight: *黑40% #高亮状态前景色
       # padding: 0 #前景内容与背景边界的内边距
       font_size: 24 #字体尺寸
-    size: [53, 40] #视图组件整体宽高
+    size: [40, 40] #视图组件整体宽高
     action: menu_keyboard #按钮点击事件
     long_press_action: Settings #按钮长按事件
 
@@ -174,9 +175,8 @@ tool_bar:
   hide: &hide
     background: 
       __include: /tool_bar/primary_button/background
-    horizontal_inset: 8
     foreground: {style: "ic@menu-down", font_size: 17}
-    size: [43, 40]
+    size: [30, 40]
     action: Hide
 #符号&扩展符号
   yingfu: &yingfu
@@ -386,7 +386,7 @@ preset_keyboards:
     #第四行
       - {click: Keyboard_number, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 14}
       - {click: ",", label: " ，️", swipe_up: "?", width: 14, key_text_size: 18}
-      - {click: space, swipe_up: Keyboard_floating, width: 42}
+      - {click: space, width: 42}
       - {click: ".", label: " 。", swipe_up: "!", width: 14, key_text_size: 18}
       - {click: Return, popup: [Theme_settings, set_theme,Keyboard_floating], width: 16, __include: /blue_key}
     name: "五笔86双键"
