@@ -9,13 +9,19 @@ schema:
     - 佚名
   description: |
     源自 Android 拼音
-  dependencies:
-    - stroke
+  # dependencies:
+    # - stroke
 
 switches:
   - name: ascii_mode
     reset: 0
     states: [ 中文, 西文 ]
+  - name: full_shape         #全半角符号开关
+    states: [半, 全]
+  - name: ascii_punct        #中西标点转换
+    states: [。，, .,]
+  - name: zh_trad           #繁体字滤镜
+    states: [简, 繁]
 
 engine:
   processors:
@@ -67,14 +73,14 @@ translator:
     - xform/([nl])ue/$1üe/
     - xform/([jqxy])v/$1u/
 
-reverse_lookup:
-  dictionary: stroke
-  enable_completion: true
-  prefix: "`"
-  suffix: "'"
-  tips: 〔笔画〕
-  preedit_format:
-    - xlit/hspnz/一丨丿丶乙/
+# reverse_lookup:
+  # dictionary: stroke
+  # enable_completion: true
+  # prefix: "`"
+  # suffix: "'"
+  # tips: 〔笔画〕
+  # preedit_format:
+    # - xlit/hspnz/一丨丿丶乙/
 
 punctuator:
   import_preset: symbols

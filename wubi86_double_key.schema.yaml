@@ -70,7 +70,7 @@ engine:    #引擎
     - uniquifier        #过滤重复候选
 
 speller:                    #拼写处理器
-  alphabet: yxwvutsrqponmlkjihgfedcba/ #输入码
+  alphabet: yxwvutsrqponmlkjihgfedcba/'#' #输入码
   auto_clear: max_length   #自动清除空码
   delimiter: " '"           #音节(编码)分隔符
   max_code_length: 4     #最大码长，超过上屏
@@ -145,7 +145,7 @@ simplifier:                  #用字转换
 
 wubi_add_sym:
   tag: wubi_add_sym
-  prefix: "/"
+  prefix: "#"
   tips: 〔造〕
 
 punctuator:                 #特殊字符
@@ -162,7 +162,7 @@ recognizer:         #处理特定规则的输入码
   import_preset: default
   patterns:
     reverse_lookup: "^z[a-z]*$"
-    wubi_add_sym: "^/[a-z]{0,4}$"   #引导造词：/ + 1~4 位五笔码
+    wubi_add_sym: "^#[a-z]{0,4}$"   #引导造词：# + 1~4 位五笔码
     punct: '^/([0-9]0?|[A-Za-z]+)$' #配合symbols
     uppercase: ""   # 禁用大写识别(大写直接上屏)
     # lowercase: ""   # 禁用小写识别

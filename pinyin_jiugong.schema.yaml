@@ -11,8 +11,8 @@ schema:
   description: |
     「漢語拼音」，以符號按鍵 - / < \ 輸入四聲
     拼音碼表根據 CC-CEDICT 改編
-  dependencies:
-    - stroke
+  # dependencies:
+    # - stroke
 
 switches:
   - name: ascii_punct
@@ -21,7 +21,7 @@ switches:
     states: [ 半角, 全角 ]
   - name: ascii_mode
     reset: 0
-    states: [ 中文, 123 ]
+    states: [ 中文, 数字 ]
 
 engine:
   processors:
@@ -82,17 +82,17 @@ translator:
     - xform/([jqxy])v/$1u/
     - xform/eh/ê/
 
-reverse_lookup:
-  dictionary: stroke
-  enable_completion: true
-  prefix: "`"
-  suffix: "'"
-  tips: 〔笔画〕
-  preedit_format:
-    - "xlit|v|ü|"
-    - xform/iü/iv/
-    - xform/uü/uv/
-    - xlit/12345/一丨丿丶乙/
+# reverse_lookup:
+  # dictionary: stroke
+  # enable_completion: true
+  # prefix: "`"
+  # suffix: "'"
+  # tips: 〔笔画〕
+  # preedit_format:
+    # - xlit/12345/hspnz/
+    # - "xlit|v|ü|"
+    # - xform/iü/iv/
+    # - xform/uü/uv/
 
 punctuator:
   import_preset: symbols
