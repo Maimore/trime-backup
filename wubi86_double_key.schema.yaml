@@ -55,7 +55,7 @@ engine:    #引擎
     - abc_segmentor     #标识常规文字段落加上"abc"tag
     - punct_segmentor   #标识句读段落[键入标点符号用]加上"punct"tag
     - fallback_segmentor  #标识其他未标识段落
-    - affix_segmentor     #用户自定义tag
+    - affix_segmentor@wubi_add_sym   #引导造词
   translators:             #翻译编码段为候选文字
     - punct_translator   #配合punct_segmentor转换标点符号
     - reverse_lookup_translator   #反查翻译器
@@ -64,7 +64,8 @@ engine:    #引擎
     # - lua_table_translator@Submit_text 
   filters:                #过滤器
     # - lua_filter@*chars_filter       #字符集过滤
-    - lua_filter@*short_code_filter    #过滤未达到当前输入码长的短码残留
+    - lua_filter@*wubi_add*func     #上屏写词
+    - lua_filter@*short_code_filter    #过滤短码残留
     - lua_filter@*super_sequence*F   #手动调频
     - simplifier         #用字转换
     - simplifier@86wubi_spelling
@@ -142,6 +143,11 @@ simplifier:                  #用字转换
   comment_format: ["xform/&nbsp//"] #清理多余空格
   tags: [abc, wubi] #可选[ abc, number, date, lunar, reverse, pinyin, wubi, stroke ]
   tips: all
+
+wubi_add_sym:
+  tag: wubi_add_sym
+  prefix: "##"
+  tips: "〔造词〕"
 
 punctuator:                 #特殊字符
   import_preset: symbols
