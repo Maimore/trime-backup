@@ -149,7 +149,7 @@ window:
 
 #工具栏
 tool_bar:
-  button_spacing: 14 #按钮间距
+  button_spacing: 15 #按钮间距
   button_font: [iconfont.ttf] #按钮字体
   back_style: "ic@arrow-left" #返回按钮样式
 #左侧固定主按钮
@@ -159,7 +159,7 @@ tool_bar:
       corner_radius: 40 #圆角半径
       normal: *透明 #正常状态背景颜色
       highlight: *浅灰 #高亮状态背景色
-      vertical_inset: 6 #垂直方向内缩量
+      vertical_inset: 4 #垂直方向内缩量
       horizontal_inset: 0 #水平方向内缩量
     foreground:  #前景内容设置
       style: "" #（内置图标以ic@开头）前景样式为空，将显示为 action 的 label
@@ -167,7 +167,7 @@ tool_bar:
       # highlight: *黑40% #高亮状态前景色
       # padding: 0 #前景内容与背景边界的内边距
       font_size: 24 #字体尺寸
-    size: [40, 40] #视图组件整体宽高
+    size: [35, 35] #视图组件整体宽高
     action: menu_keyboard #按钮点击事件
     long_press_action: Settings #按钮长按事件
 
@@ -176,7 +176,7 @@ tool_bar:
     background: 
       __include: /tool_bar/primary_button/background
     foreground: {style: "ic@menu-down", font_size: 17}
-    size: [30, 40]
+    size: [30, 35]
     action: Hide
 #符号&扩展符号
   yingfu: &yingfu
@@ -362,7 +362,7 @@ preset_keyboards:
     keys: 
     #第一行
       - {click: q, label: "Q   W", long_click: "_", swipe_right: w, swipe_down: 1, key_text_size: 22}
-      - {click: e, label: "E   R", long_click: "～", swipe_right: r, swipe_down: 2, key_text_size: 22}
+      - {click: e, label: "E   R", long_click: "~", swipe_right: r, swipe_down: 2, key_text_size: 22}
       - {click: t, label: "T   Y", long_click: "…", swipe_up: Time, swipe_right: y, swipe_down: 3, key_text_size: 22}
       - {click: u, label: "U   I", long_click: ":", swipe_right: i, swipe_down: 4, key_text_size: 22}
       - {click: o, label: "O   P", long_click: "、", swipe_right: p, swipe_down: 5, key_text_size: 22}

@@ -33768,7 +33768,7 @@ encoder:         #造词规则
 逸闻	qkub	437
 钟头	qkud	188
 锅盖	qkug	106
-名单	qkuj	617
+名单	qkuj	217
 免疫	qkum	554
 名将	qkuq	323
 名次	qkuq	478
@@ -48329,7 +48329,8 @@ encoder:         #造词规则
 仲	wkhh	11
 促	wkhy	11
 保洁	wkif	405
-保温	wkij	496
+保温	wkij	296
+保湿	wkij	296
 个中滋味	wkik	110
 命中注定	wkip	110
 保活	wkit	400
@@ -48370,7 +48371,7 @@ encoder:         #造词规则
 保管	wktp	577
 保养	wkud	410
 保送	wkud	300
-保单	wkuj	195
+保单	wkuj	115
 保准	wkuw	177
 保姆	wkvx	461
 保佑	wkwd	316
