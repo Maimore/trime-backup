@@ -5,7 +5,29 @@
 -- ctrl/l 重置
 -- ctrl/p 置顶
 -- /txql 清除所有调序记录
-local wanxiang = require("wanxiang")
+
+-- 处理器返回值（原 wanxiang.lua 公共库内联）
+local RIME_PROCESS_RESULTS = {
+    kRejected = 0, -- 明确拒绝按键，停止处理链但不返回 true
+    kAccepted = 1, -- 成功处理按键，停止处理链并返回 true
+    kNoop = 2,     -- 未处理，继续传递给下一个处理器
+}
+
+-- 判断是否处于数字/Unicode/计算器/日期等命令模式（原 wanxiang.lua 内联）
+local function is_function_mode_active(context)
+    if not context or not context.composition or context.composition:empty() then
+        return false
+    end
+
+    local seg = context.composition:back()
+    if not seg then return false end
+
+    return seg:has_tag("number") or    -- number_translator.lua 数字金额转换 R+数字
+        seg:has_tag("unicode") or    -- unicode.lua 输出 Unicode 字符 U+小写字母或数字
+        seg:has_tag("calculator") or -- super_calculator.lua V键计算器
+        seg:has_tag("shijian") or    -- shijian.lua /rq /sr 等与时间日期相关功能
+        seg:has_tag("Ndate")         -- shijian.lua N日期功能
+end
 
 -- 更可靠的 iOS 检测
 local function is_ios_device()
@@ -152,7 +174,7 @@ end
 ---@param context Context
 ---@return string
 local function extract_adjustment_code(context)
-    if wanxiang.is_function_mode_active(context) then
+    if is_function_mode_active(context) then
         return context:get_property("sequence_adjustment_code") or ""
     end
 
@@ -273,7 +295,7 @@ local function process_adjustment(context)
     if cur_adjust_offset == nil then -- 如果是重置/置顶，直接设置位置
         -- 非索引匹配的情况下，我们可以直接重置，提高效率
         local code = extract_adjustment_code(context)
-        local adjustment_key = wanxiang.is_function_mode_active(context)
+        local adjustment_key = is_function_mode_active(context)
             and context.composition:back().selected_index
             or selected_cand.text
         save_adjustment(code, adjustment_key, in_pin_mode and 1 or nil)
@@ -309,14 +331,14 @@ function P.func(key_event, env)
         or not key_event:ctrl()
         or key_event:release()
     then
-        return wanxiang.RIME_PROCESS_RESULTS.kNoop
+        return RIME_PROCESS_RESULTS.kNoop
     end
 
-    if wanxiang.is_function_mode_active(context)
+    if is_function_mode_active(context)
         and not context:get_property("sequence_adjustment_code")
     then
         log.warning(string.format("[sequence] 暂不支持当前指令的手动排序"))
-        return wanxiang.RIME_PROCESS_RESULTS.kNoop
+        return RIME_PROCESS_RESULTS.kNoop
     end
 
     -- 判断按下的键，更新偏移量
@@ -330,16 +352,16 @@ function P.func(key_event, env)
     elseif in_pin_mode then               -- 置顶
         cur_adjust_offset = nil
     else
-        return wanxiang.RIME_PROCESS_RESULTS.kNoop
+        return RIME_PROCESS_RESULTS.kNoop
     end
 
     if cur_adjust_offset == 0 then -- 未有移动操作，不用操作
-        return wanxiang.RIME_PROCESS_RESULTS.kNoop
+        return RIME_PROCESS_RESULTS.kNoop
     end
 
     process_adjustment(context)
 
-    return wanxiang.RIME_PROCESS_RESULTS.kAccepted
+    return RIME_PROCESS_RESULTS.kAccepted
 end
 
 local F = {}
@@ -387,7 +409,7 @@ function F.func(input, env)
     local cur_candidate = nil
     local cur_raw_index = nil
 
-    local is_function_mode_active = wanxiang.is_function_mode_active(context)
+    local in_function_mode = is_function_mode_active(context)
     for cand in input:iter() do
         local text = cand.text
 
@@ -402,7 +424,7 @@ function F.func(input, env)
                 cur_raw_index = dedupe_position - 1
             end
 
-            local user_adjustment_key = is_function_mode_active and tostring(dedupe_position - 1) or text
+            local user_adjustment_key = in_function_mode and tostring(dedupe_position - 1) or text
             if user_adjustment and user_adjustment[user_adjustment_key] ~= nil then
                 user_adjustment[user_adjustment_key].candidate = cand
                 user_adjustment[user_adjustment_key].from_position = dedupe_position
@@ -465,7 +487,7 @@ function F.func(input, env)
                 table.remove(candidates, from_position)
                 table.insert(candidates, to_position, cur_candidate)
 
-                local adjust_key = wanxiang.is_function_mode_active(context)
+                local adjust_key = is_function_mode_active(context)
                     and cur_raw_index
                     or cur_adjustment_phrase
                 if adjust_key then
