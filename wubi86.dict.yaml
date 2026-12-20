@@ -17776,8 +17776,8 @@ encoder:         #造词规则
 亚美尼亚	gung	110
 一门心思	gunl	110
 平局	gunn	140
-一次性	gunt	110
-夹心	guny	124
+一次性	gunt	120
+夹心	guny	100
 平米	guoy	547
 平定	gupg	340
 王羲之	gupp	110
@@ -35501,8 +35501,8 @@ encoder:         #造词规则
 掩饰	rdqn	377
 拜金	rdqq	198
 扼杀	rdqs	237
-振铃	rdqw	460
-排卵	rdqy	240
+振铃	rdqw	160
+排卵	rdqy	100
 拜拜	rdrd	420
 拓扑	rdrh	197
 拔掉	rdrh	174
@@ -35550,7 +35550,7 @@ encoder:         #造词规则
 排位	rdwu	196
 撩人	rdww	348
 拜佛	rdwx	146
-扼住	rdwy	220
+扼住	rdwy	230
 排练	rdxa	219
 抛砖引玉	rdxg	110
 看破红尘	rdxi	110
@@ -35708,7 +35708,7 @@ encoder:         #造词规则
 挂名	rfqk	590
 抚	rfqn	11
 挂钩	rfqq	370
-持久	rfqy	245
+持久	rfqy	248
 抚摸	rfra	357
 扶摇	rfre	105
 扶持	rfrf	205

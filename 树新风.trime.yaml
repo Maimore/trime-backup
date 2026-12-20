@@ -35,6 +35,7 @@ preset_color_schemes:
     hilited_key_text_color: *黑 #高亮按键文本
     hilited_key_symbol_color: *黑40% #高亮按键符号
     hilited_key_back_color: *浅灰 #高亮按键背景
+    composing_text_color: *亮蓝 #编码态标签
   #功能键
     off_key_text_color: *黑 #功能键文本
     off_key_back_color: *中灰 #功能键背景
@@ -90,6 +91,7 @@ style:
   key_text_size: 22 #按键字号
   symbol_text_size: 10 #按键符号字号
   key_long_text_size: 19 #长标签字号
+  composing_text_size: 20 #编码态标签字号
   key_border: 1 #按键边框宽度
   round_corner: 11 #按键圆角半径
   key_text_offset_x: 0 #按键文字左右偏移
