@@ -62,6 +62,7 @@ engine:    #引擎
   filters:                #过滤器
     # - lua_filter@*chars_filter       #字符集过滤
     - lua_filter@*short_code_filter    #过滤短码残留
+    - lua_filter@*single_char_filter    #候选单字
     - lua_filter@*super_sequence*F   #手动调频
     - simplifier         #用字转换
     - simplifier@86wubi_spelling

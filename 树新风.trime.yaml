@@ -384,7 +384,7 @@ preset_keyboards:
       - {click: m, long_click: select_all, swipe_up: Page_Down, swipe_down: Page_Up, width: 16, key_symbol_offset_x: 21}
       - {click: BackSpace, swipe_up: Escape, swipe_down: Delete, swipe_left: Clear, width: 16}
     #第四行
-      - {click: Keyboard_number, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 14}
+      - {click: Keyboard_number, composing: Single_char, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 14}
       - {click: ",", label: " ，️", swipe_up: "?", width: 14, key_text_size: 18}
       - {click: space, width: 42}
       - {click: ".", label: " 。", swipe_up: "!", width: 14, key_text_size: 18}
@@ -597,6 +597,7 @@ preset_keys:
   hide_key_symbol: {label: 上符开关, send: FUNCTION, command: switch_hide_key_symbol}
   hide_key_hint: {label: 下符开关, send: FUNCTION, command: switch_hide_key_hint}
 
+
 #rime状态
   Mode_switch0: {toggle: ascii_mode, functional: true, send: SWITCH_CHARSET, states: [123, 中]}
   Mode_switch: {toggle: ascii_mode, functional: false, send: SWITCH_CHARSET, states: [中, En]}
@@ -606,7 +607,8 @@ preset_keys:
   Punct_switch: {toggle: ascii_punct, send: SWITCH_CHARSET, states: [。，, ．，]}
   Orientation_switch: {toggle: _linear, send: SWITCH_CHARSET, states: [纵向, 横向]}
   Spell_switch: {toggle: 86wubi_spelling, send: SWITCH_CHARSET, states: [拆, 扌斥]}
- 
+  Single_char: {label: 单, toggle: single_char_only, send: SWITCH_CHARSET, states: [全, 单]}
+
 #trime设置
   IME_switch: {label: "\uE101", send: LANGUAGE_SWITCH} #彈出對話框選擇輸入法
   IME_last: {label: 上一输入法, send: LANGUAGE_SWITCH, select: .last} #直接切換到上一輸入法
