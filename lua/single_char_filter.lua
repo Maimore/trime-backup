@@ -1,9 +1,11 @@
 -- 通用「单字 / 全部」候选过滤器。
 --
--- 由 Rime 运行时选项 single_char_only 控制（不写进 schema switches，会话级、
--- 不持久化，重进输入法自动回到“全部”）：
---   开态 single_char_only = true ：只保留单字候选；
---   关态 false（默认）           ：全部候选，原样放行。
+-- 由 Rime 运行时选项 single_char_only 控制：
+--   开态 single_char_only = true ：只保留单字候选（临时看一下）；
+--   关态 false（默认，主要状态） ：全部候选，原样放行。
+--
+-- 不持久、不跨词组：每次上屏（commit）后自动把选项重置回 false，
+-- 下一段输入又回到“全部”。
 --
 -- 口径：
 --   * 一个码点 = 单字；两字及以上（词组、整句）都算词组，单字模式下隐藏。
@@ -85,7 +87,33 @@ local function read_only_single(env)
   return v == true
 end
 
-local function filter(input, env)
+-- 上屏后把选项重置回“全部”，只动本选项，不影响其它会话开关。
+local function reset_option(env)
+  local context = env and env.engine and env.engine.context
+  if not context then
+    return
+  end
+  pcall(function() context:set_option(OPTION, false) end)
+  trace("commit reset " .. OPTION .. " = false")
+end
+
+local M = {}
+
+function M.init(env)
+  local context = env.engine.context
+  env._commit_conn = context.commit_notifier:connect(function()
+    reset_option(env)
+  end)
+end
+
+function M.fini(env)
+  if env._commit_conn then
+    pcall(function() env._commit_conn:disconnect() end)
+    env._commit_conn = nil
+  end
+end
+
+function M.func(input, env)
   local only_single = read_only_single(env)
 
   if not only_single then
@@ -110,6 +138,4 @@ end
 
 trace("module loaded")
 
-return {
-  func = filter,
-}
+return M
