@@ -1,24 +1,29 @@
--- 五笔双键：过滤未达到所属四码块长度的短码残留候选。
+-- 五笔双键：短码残留过滤 + 撇号后分段候选补出。
 --
--- 原理：
---   script_translator 会把“编码比当前块更短”的词条也匹配出来，
---   这类候选只覆盖所属码块的前面一部分：cand._end - cand._start < 该块码数。
---   五笔每组最多 4 码，因此按去空格/撇号后的编码每 4 码分成一块，
---   候选落在第几块，就只和那一块的码长比较。
+-- 一、过滤：候选覆盖的输入区间如果不足它所属“撇号段 / 段内四码块”的码数，
+--     说明这是更短编码的残留候选（例如只吃了前 1~2 码的单字），删掉。
+--     - 撇号 `'` 是段边界；空格只是非编码字符，不切段。
+--     - 段内每 4 码一块；段长不足 4 码时按该段实际码长比较。
+--     - 三码全码字靠手动插 `'` 单独成段，因此按 3 码保留。
+--
+-- 二、补出后段候选：librime 的 script_translator 对整串输入只枚举
+--     “从 0 开始的前缀候选 + 整句候选”，撇号后面那一段自己的候选（例如
+--     ajj'ttgt 里 ttgt 对应的「千篇一律 / 生生不息 / 入睡 …」）不会出现。
+--     这里在过滤器里用 Component.ScriptTranslator 生成一个与方案同配置的
+--     翻译器实例，对撇号后的每个段单独查询一次，把命中当前段码长规则的
+--     候选接在原有候选后面输出（同样过滤短码残留、按文本去重）。
+--     没有撇号时不会触发，行为和原来完全一致。
 --
 -- 注意：
---   1. 只读取 Candidate 通用字段 _start/_end/type，不读取 comment/entry，
---      因为 comment 会被 86wubi_spelling 改写，entry 在部分候选类型上不可用。
---   2. 文件本身即可被 `lua_filter@*short_code_filter` 直接加载，不依赖 rime.lua。
+--   1. 只读取 Candidate 通用字段 _start/_end/type，不读 comment/entry。
+--   2. 后段查询失败（接口不可用等）时只记日志，不影响原有候选。
 
 local MODULE = "short_code_filter"
 
 local MAX_CODE = 4
 
-local DELIM = {
-  [" "] = true,
-  ["'"] = true,
-}
+local APOSTROPHE = "'"
+local SPACE = " "
 
 local function trace(msg)
   pcall(function()
@@ -53,29 +58,67 @@ local function get_span(cand)
   return nil, nil
 end
 
--- 候选起始位置之前包含多少个有效编码（不含空格/撇号）。
-local function code_position_before(raw, s)
-  local pos = math.max(s, 0)
-  local count = 0
-  for i = 1, pos do
+-- 按撇号切段；记录每段在原始输入中的起止位置（Lua 1 基，闭区间）
+-- 以及段内有效码数（忽略空格）。
+local function split_segments(raw)
+  local segments = {}
+  local start = 1
+  local len = 0
+
+  local function flush(at)
+    table.insert(segments, { start = start, stop = at - 1, len = len })
+    start = at + 1
+    len = 0
+  end
+
+  for i = 1, #raw do
     local ch = raw:sub(i, i)
-    if not DELIM[ch] then
+    if ch == APOSTROPHE then
+      flush(i)
+    elseif ch ~= SPACE then
+      len = len + 1
+    end
+  end
+  table.insert(segments, { start = start, stop = #raw, len = len })
+
+  return segments
+end
+
+-- 根据候选起始位置（0 基）找到它所在的撇号段。
+local function locate_segment(segments, raw, s)
+  local index = 1
+  for i = 1, math.max(s, 0) do
+    if raw:sub(i, i) == APOSTROPHE then
+      index = index + 1
+    end
+  end
+  return segments[math.min(math.max(index, 1), #segments)]
+end
+
+-- 候选起始位置在本段内之前包含多少个有效编码。
+local function local_code_before(segment, raw, s)
+  local count = 0
+  local upper = math.max(s, 0)
+  for i = segment.start, upper do
+    local ch = raw:sub(i, i)
+    if ch ~= SPACE and ch ~= APOSTROPHE then
       count = count + 1
     end
   end
-  return count
+  return math.min(count, segment.len)
 end
 
--- 按 4 码一块计算候选所在块应有的码长。
-local function group_length(raw, total_len, s)
-  if total_len <= MAX_CODE then
-    return total_len
+-- 按“撇号段内每 4 码一块”计算候选所在块应有的码长。
+local function block_length(segments, raw, s)
+  local segment = locate_segment(segments, raw, s or 0)
+  if segment.len <= MAX_CODE then
+    return segment.len
   end
 
-  local code_pos = code_position_before(raw, s or 0)
-  local block = math.floor(code_pos / MAX_CODE)
+  local local_pos = local_code_before(segment, raw, s or 0)
+  local block = math.floor(local_pos / MAX_CODE)
   local block_start = block * MAX_CODE
-  local remaining = total_len - block_start
+  local remaining = segment.len - block_start
 
   if remaining <= 0 then
     return MAX_CODE
@@ -105,6 +148,75 @@ local SKIP_TYPES = {
   clear_db = true,
 }
 
+-- 候选是否达到其所属块的应有码长。
+local function candidate_allowed(segments, raw, cand)
+  local t = get_type(cand)
+  if SKIP_TYPES[t] then
+    return true
+  end
+  local s, e = get_span(cand)
+  if s == nil then
+    -- 拿不到区间时保留，避免误删。
+    return true
+  end
+  return (e - s) >= block_length(segments, raw, s)
+end
+
+-- 补出撇号后各段自己的候选：用同 schema 配置的 script_translator 对每段
+-- 单独查询一次；只在输入里确实有撇号分段时才会执行。
+local function emit_tail_candidates(env, raw, segments, seen, emit)
+  local translator = env and env.tail_translator
+  if not translator then
+    return
+  end
+  for idx = #segments, 2, -1 do
+    local seg = segments[idx]
+    if seg.len > 0 and seg.stop >= seg.start then
+      local sub = raw:sub(seg.start, seg.stop)
+      local ok, translation = pcall(function()
+        local s = Segment(seg.start - 1, seg.stop)
+        s.tags = { abc = true, wubi_add_sym = true, wubi = true }
+        return translator:query(sub, s)
+      end)
+      if ok and translation then
+        local iter_ok, err = pcall(function()
+          for cand in translation:iter() do
+            local text = cand.text
+            if text and not seen[text] and candidate_allowed(segments, raw, cand) then
+              seen[text] = true
+              emit(cand)
+            end
+          end
+        end)
+        if not iter_ok then
+          trace("tail iter failed: " .. tostring(err))
+        end
+      elseif not ok then
+        trace("tail query failed: " .. tostring(translation))
+      end
+    end
+  end
+end
+
+local function init(env)
+  if not (env and env.engine) then
+    return
+  end
+  local ok, obj = pcall(function()
+    if Component and Component.ScriptTranslator then
+      -- name_space 用 "translator"，与 schema 的 translator: 块同配置。
+      return Component.ScriptTranslator(env.engine, "translator", "script_translator")
+    end
+    return nil
+  end)
+  if ok and obj then
+    env.tail_translator = obj
+    trace("tail translator ready")
+  else
+    trace("tail translator unavailable: " .. tostring(ok and "nil" or obj))
+  end
+end
+
 local function short_code_filter(input, env)
   local raw = ""
   local context = env and env.engine and env.engine.context
@@ -114,8 +226,9 @@ local function short_code_filter(input, env)
 
   local total_code = raw:gsub("[%s']", "")
   local input_len = #total_code
+  local segments = split_segments(raw)
 
-  -- 没有输入、或 z 开头的拼音反查：不过滤。
+  -- 没有输入、或 z 开头的拼音反查：不过滤，也不补后段候选。
   if input_len == 0 or total_code:sub(1, 1) == "z" then
     trace(string.format("skip input=%s len=%d", raw, input_len))
     for cand in input:iter() do
@@ -124,23 +237,26 @@ local function short_code_filter(input, env)
     return
   end
 
+  local seen = {}
   local kept, dropped = 0, 0
 
   for cand in input:iter() do
     local t = get_type(cand)
     if SKIP_TYPES[t] then
       kept = kept + 1
+      if cand.text then seen[cand.text] = true end
       yield(cand)
     else
       local s, e = get_span(cand)
       if s == nil then
-        -- 拿不到区间时保留，避免误删。
         kept = kept + 1
+        if cand.text then seen[cand.text] = true end
         yield(cand)
       else
-        local ref_len = group_length(raw, input_len, s)
+        local ref_len = block_length(segments, raw, s)
         if (e - s) >= ref_len then
           kept = kept + 1
+          if cand.text then seen[cand.text] = true end
           yield(cand)
         else
           dropped = dropped + 1
@@ -152,8 +268,15 @@ local function short_code_filter(input, env)
   end
 
   trace(string.format("input=%s len=%d kept=%d dropped=%d", raw, input_len, kept, dropped))
+
+  emit_tail_candidates(env, raw, segments, seen, function(cand)
+    yield(cand)
+  end)
 end
 
 trace("module loaded")
 
-return short_code_filter
+return {
+  init = init,
+  func = short_code_filter,
+}
