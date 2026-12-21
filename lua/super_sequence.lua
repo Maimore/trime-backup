@@ -1,10 +1,15 @@
--- 万象手动自由排序
--- 数据存放于 userdb 中，处于性能考量，此排序仅影响当前输入码
+-- 万象手动自由排序（会话内临时调序版）
+--
 -- ctrl+j 前移
 -- ctrl+k 后移
 -- ctrl/l 重置
--- ctrl/p 置顶
--- /txql 清除所有调序记录
+-- ctrl+p 置顶
+-- /txql 清除本次会话的调序记录
+--
+-- 说明：
+--   * 调序记录只放在内存里，仅本次会话 / 当前输入生效；
+--   * 不打开 LevelDB、不读写 sequence 文件，不恢复上次的持久化旧记录；
+--   * 重启输入法（或重载方案）后记录自动清空。
 
 -- 处理器返回值（原 wanxiang.lua 公共库内联）
 local RIME_PROCESS_RESULTS = {
@@ -29,9 +34,94 @@ local function is_function_mode_active(context)
         seg:has_tag("Ndate")         -- shijian.lua N日期功能
 end
 
--- 更可靠的 iOS 检测
-local function is_ios_device()
-    return os.getenv("HOME") and os.getenv("HOME"):find("/var/mobile/") ~= nil
+-- 主词库候选黑名单：命中 blacklist.txt 的候选隐藏；表变更后下一段输入生效。
+local BLACKLIST_NAME = "blacklist.txt"
+local BLACKLIST_PROBE_DIRS = {
+    "/storage/emulated/0/rime",
+    "/sdcard/rime",
+    "/storage/emulated/0/Android/data/com.osfans.trime/files/rime",
+    "/storage/emulated/0/Android/data/com.osfans.trime.tree/files/rime",
+    "/storage/emulated/0/Android/data/org.fcitx.fcitx5.android/files/data/rime",
+    "/storage/emulated/0/Android/data/org.fcitx.fcitx5.android/files/rime",
+}
+local BLACKLIST_SKIP_TYPES = {
+    punct = true, reverse = true, reverse_lookup = true,
+    user_phrase = true, history = true, date = true,
+    number = true, clear_db = true,
+}
+local bl_block = {}
+local bl_cached_sig = nil
+local bl_cached_dir = nil
+
+local function bl_file_exists(dir)
+    local f = io.open(dir .. "/" .. BLACKLIST_NAME, "r")
+    if f then f:close() return true end
+    return false
+end
+
+local function bl_dir()
+    if bl_cached_dir then return bl_cached_dir end
+    local ok, d = pcall(function()
+        return rime_api and rime_api.get_user_data_dir and rime_api.get_user_data_dir()
+    end)
+    if ok and d and d ~= "" and bl_file_exists(d) then
+        bl_cached_dir = d
+        return d
+    end
+    for _, p in ipairs(BLACKLIST_PROBE_DIRS) do
+        if bl_file_exists(p) then
+            bl_cached_dir = p
+            return p
+        end
+    end
+    bl_cached_dir = BLACKLIST_PROBE_DIRS[1]
+    return bl_cached_dir
+end
+
+local function bl_parse_line(line)
+    line = line:match("^%s*(.-)%s*$")
+    if line == "" or line:sub(1, 1) == "#" then return nil end
+    local word = line:match("\t([^\t]+)$") or line:match("%s(%S+)$") or line
+    return word:match("^%s*(.-)%s*$")
+end
+
+local function refresh_blacklist()
+    local dir = bl_dir()
+    local f = io.open(dir .. "/" .. BLACKLIST_NAME, "r")
+    if not f then
+        bl_block = {}
+        bl_cached_sig = nil
+        log.info("[blacklist] 未找到黑名单文件: " .. dir)
+        return
+    end
+    local content = f:read("*a") or ""
+    f:close()
+    local _, lines = content:gsub("\n", "\n")
+    local sig = #content .. ":" .. lines
+    if sig == bl_cached_sig then return end
+    bl_cached_sig = sig
+    local set = {}
+    local count = 0
+    for line in content:gmatch("[^\n]+") do
+        local w = bl_parse_line(line)
+        if w and w ~= "" and not set[w] then
+            set[w] = true
+            count = count + 1
+        end
+    end
+    bl_block = set
+    log.info(string.format("[blacklist] 加载 %d 条: %s", count, dir))
+end
+
+local function cand_type(cand)
+    local ok, t = pcall(function() return cand.type end)
+    if ok and type(t) == "string" then return t end
+    return ""
+end
+
+local function is_blocked(cand)
+    if BLACKLIST_SKIP_TYPES[cand_type(cand)] then return false end
+    return bl_block[cand.text] == true
 end
 
 ---@type string | nil 当前选中的键，命令模式为 0 开始的位置索引，正常模式为候选词
@@ -50,124 +140,56 @@ local cur_adjust_offset = 0
 ---@type boolean 是否处于 pin 模式
 local in_pin_mode = false
 
--- 添加一个标记，用于跟踪是否需要导出
-local need_export = false
-
--- 💡适配iOS的路径
--- local db_file_name = is_ios_device() and 
---                      (os.getenv("HOME") .. "/Documents/sequence") or 
---                      "lua/sequence"
---👇修改了数据库的数据，不放在onedrive上
-local db_file_name = is_ios_device() and 
-                     (os.getenv("HOME") .. "/Documents/sequence") or 
-                     -- "C:\\super_sequence"  -- 修改这里为你的路径
-                     "lua/sequence"  -- 这是原位置
-
-                     local _user_db = nil
-
--- 获取或创建 LevelDb 实例，避免重复打开
-local function get_user_db()
-    _user_db = _user_db or LevelDb(db_file_name)
-
-    local function close()
-        if _user_db:loaded() then
-            collectgarbage()
-            _user_db:close()
-        end
-    end
-
-    if _user_db and not _user_db:loaded() then
-        _user_db:open()
-    end
-
-    return _user_db, close
-end
-
----@param value string LevelDB 中序列化的值
----@return { to_position: integer, updated_at: integer }
-local function parse_adjustment_value(value)
-    local result = {}
-
-    local match = value:gmatch("[-.%d]+")
-    result.to_position = tonumber(match());
-    result.updated_at = tonumber(match());
-
-    return result
-end
+-- 会话内调序记录：session_adjustment[code][key] = { to_position, updated_at }
+-- 只在内存中存活，不落库、不写文件。
+---@type table<string, table<string, { to_position: integer, updated_at: integer }>>
+local session_adjustment = {}
 
 ---@param code string 当前输入码
 ---@return table<string, { to_position: integer, updated_at: integer, from_position?: integer, candidate?: Candidate}> | nil
 local function get_adjustment(code)
     if code == "" or code == nil then return nil end
-
-    local db = get_user_db()
-
-    local accessor = db:query(code .. "|")
-    if accessor == nil then return nil end
-
-    local table = nil
-    for key, value in accessor:iter() do
-        if table == nil then table = {} end
-        local adjustment_key = string.match(key, "^.*|(%S+)$")
-        table[adjustment_key] = parse_adjustment_value(value)
-    end
-
-    ---@diagnostic disable-next-line: cast-local-type
-    accessor = nil
-
-    return table
+    return session_adjustment[code]
 end
 
 ---@param code string 匹配的输入码
 ---@param adjust_key string | number 匹配键，为候选索引（命令模式），或候选词（普通模式）
----@param to_position integer | nil 目标位置，`nil` 为从数据库中移除该纪录
----@param timestamp? number 操作时间戳，默认去当前时间戳
+---@param to_position integer | nil 目标位置，`nil` 为从记录中移除该条
+---@param timestamp? number 操作时间戳，默认当前时间
 local function save_adjustment(code, adjust_key, to_position, timestamp)
     if code == "" or code == nil then return end
 
-    local db = get_user_db()
-    local key = string.format("%s|%s", code, adjust_key)
+    local key = tostring(adjust_key)
+    local bucket = session_adjustment[code]
 
     if to_position == nil or to_position <= 0 then
         if type(adjust_key) == "number" then
-            -- 遍历目标位置，去最后一个再此位置的项重置
-            local user_adjustment = get_adjustment(code)
-
-            if user_adjustment == nil then return false end
-
-            ---@type table{key: string, updated_at: number} | nil
-            local erase_item = {}
-            for db_key, db_value in pairs(user_adjustment) do
-                if adjust_key + 1 == db_value.to_position
-                    and (erase_item.updated_at == nil
-                        or erase_item.updated_at < db_value.updated_at)
-                then
-                    erase_item.key = db_key
-                    erase_item.updated_at = db_value.updated_at
+            -- 命令模式：按目标位置定位并移除对应记录
+            if bucket == nil then return end
+            for k, info in pairs(bucket) do
+                if adjust_key + 1 == info.to_position then
+                    bucket[k] = nil
+                    return
                 end
             end
-
-            if erase_item.key ~= nil then
-                need_export = true
-                return db:erase(string.format("%s|%s", code, erase_item.key))
-            end
-
-            return false
-        else
-            need_export = true
-            return db:erase(key)
+            return
         end
+
+        if bucket then
+            bucket[key] = nil
+        end
+        return
     end
 
-    -- 由于 lua os.time() 的精度只到秒，排序可能会引起问题
-    if not timestamp then
-        timestamp = rime_api.get_time_ms
-            and os.time() + tonumber(string.format("0.%s", rime_api.get_time_ms()))
-            or os.time()
+    if not bucket then
+        bucket = {}
+        session_adjustment[code] = bucket
     end
-    local value = string.format("%s\t%s", to_position, timestamp)
-    need_export = true
-    return db:update(key, value)
+
+    bucket[key] = {
+        to_position = to_position,
+        updated_at = timestamp or os.time(),
+    }
 end
 
 ---从 context 中获取当前排序匹配码
@@ -181,110 +203,10 @@ local function extract_adjustment_code(context)
     return context.input:sub(1, context.caret_pos)
 end
 
--- 💡导入导出文件使用标准位置（方便用户访问）
--- local sync_file_name = rime_api.get_user_data_dir() .. "/lua/sequence.txt"
---修改导出文件到用户文件夹
-local sync_file_name = rime_api.get_user_data_dir() .. "/sequence.txt"
-
-local function file_exists(name)
-    local f = io.open(name, "r")
-    return f ~= nil and io.close(f)
-end
-
-local function export_to_file(db)
-    -- 总是导出，覆盖旧文件
-    local file = io.open(sync_file_name, "w")
-    if not file then return end
-
-    -- 获取当前Windows用户名
-    local current_username = os.getenv("USERNAME") or "maimaoer"  -- [2,3](@ref)
-
-    ---@type nil | DbAccessor
-    local da = db:query("")
-    if not da then
-        file:close()
-        return
-    end
-
-    -- 先写入当前用户ID行
-    file:write(string.format("%s\t%s\n", "\001/user_id", current_username))
-
-    for key, value in da:iter() do
-        -- 跳过原/user_id行避免重复写入
-        if key ~= "\001/user_id" then
-            local line = string.format("%s\t%s\n", key, value)
-            file:write(line)
-        end
-    end
-
-    log.info(string.format("[super_sequence] 已导出排序数据至文件 %s", sync_file_name))
-    file:close()
-    need_export = false  -- 重置标记
-end
-
-local function import_from_file(db)
-    local file = io.open(sync_file_name, "r")
-    if not file then 
-        log.info("[super_sequence] 未找到排序数据文件，跳过导入")
-        return 
-    end
-
-    local import_count = 0
-
-    for line in file:lines() do
-        if line == "" then goto continue end
-        
-        -- 忽略系统元数据行
-        if line:sub(1, 2) == "\001" .. "/" then goto continue end
-
-        -- 数据处理逻辑（保持不变）
-        local key, value = string.match(line, "^(.-)\t(.+)$")
-        if key and value then
-            local code, phrase = string.match(key, "^(.+)|(.+)$")
-            if not code or not phrase then goto continue end
-            
-            local info = parse_adjustment_value(value)
-            local exist_value = db:fetch(key)
-            if exist_value then -- 跳过旧的数据
-                local exist_info = parse_adjustment_value(exist_value)
-                if info.updated_at <= exist_info.updated_at then
-                    goto continue
-                end
-            end
-
-            import_count = import_count + 1
-            save_adjustment(code, phrase, info.to_position, info.updated_at)
-        end
-
-        ::continue::
-    end
-
-    log.info(string.format("[super_sequence] 自动导入排序数据 %s 条", import_count))
-    file:close()
-    need_export = true  -- 导入后标记需要导出
-end
-
---- 清空数据库
+--- 清空本次会话的调序记录
 local function clear_database()
-    local db, close_db = get_user_db()
-    
-    -- 遍历删除所有键
-    local accessor = db:query("")
-    if accessor then
-        for key, _ in accessor:iter() do
-            db:erase(key)
-        end
-        accessor = nil
-    end
-    
-    close_db()
-    
-    -- 重新初始化数据库
-    _user_db = nil
-    get_user_db()
-    
-    log.info("[super_sequence] 已清空手动调序数据库")
-    need_export = true  -- 标记需要导出
+    session_adjustment = {}
+    log.info("[super_sequence] 已清空本次会话的调序记录")
 end
 
 ---执行排序调整
@@ -311,10 +233,7 @@ local function process_adjustment(context)
 end
 
 local P = {}
-function P.init()
-    local db = get_user_db()
-    import_from_file(db)
-end
+function P.init() end
 
 -- P 阶段按键处理
 ---@param key_event KeyEvent
@@ -322,8 +241,30 @@ end
 ---@return ProcessResult
 function P.func(key_event, env)
     local context = env.engine.context
-    local selected_cand = context:get_selected_candidate()
     local segment = context.composition:back()
+
+    -- 左右方向键：候选栏内左右移动高亮选候选；吞键，不让 navigator 移动光标
+    -- （光标前移会触发前缀重译，再被短码过滤成空候选）。Ctrl/Alt/Super 组合不拦截。
+    local keycode = key_event.keycode
+    if keycode == 0xFF51 or keycode == 0xFF53 then
+        if key_event:release() or key_event:ctrl() or key_event:alt() or key_event:super() then
+            return RIME_PROCESS_RESULTS.kNoop
+        end
+        if not context:has_menu() then
+            return RIME_PROCESS_RESULTS.kNoop
+        end
+        local seg = segment
+        if seg and seg.menu then
+            local idx = seg.selected_index
+            if keycode == 0xFF51 then idx = idx - 1 else idx = idx + 1 end
+            if idx < 0 then idx = 0 end
+            context:highlight(idx)
+            return RIME_PROCESS_RESULTS.kAccepted
+        end
+        return RIME_PROCESS_RESULTS.kNoop
+    end
+
+    local selected_cand = context:get_selected_candidate()
 
     if not context:has_menu()
         or selected_cand == nil
@@ -342,14 +283,14 @@ function P.func(key_event, env)
     end
 
     -- 判断按下的键，更新偏移量
-    in_pin_mode = key_event.keycode == 0x70
-    if key_event.keycode == 0x6A then     -- 前移
+    in_pin_mode = keycode == 0x70
+    if keycode == 0x6A then     -- 前移
         cur_adjust_offset = -1
-    elseif key_event.keycode == 0x6B then -- 后移
+    elseif keycode == 0x6B then -- 后移
         cur_adjust_offset = 1
-    elseif key_event.keycode == 0x6C then -- 重置
+    elseif keycode == 0x6C then -- 重置
         cur_adjust_offset = nil
-    elseif in_pin_mode then               -- 置顶
+    elseif in_pin_mode then     -- 置顶
         cur_adjust_offset = nil
     else
         return RIME_PROCESS_RESULTS.kNoop
@@ -366,14 +307,7 @@ end
 
 local F = {}
 function F.init() end
-
-function F.fini()
-    local db, db_close = get_user_db()
-    if need_export then
-        export_to_file(db)
-    end
-    db_close()
-end
+function F.fini() end
 
 ---@param input Translation
 ---@param env Env
@@ -382,12 +316,25 @@ function F.func(input, env)
     -- 处理清空数据库指令（生成空候选）
     if env.engine.context.input == "/txql" then
         clear_database()
-        yield(Candidate("clear_db", 0, #context.input, "※ 手动调序数据库已清空", ""))
+        yield(Candidate("clear_db", 0, #context.input, "※ 手动调序记录已清空", ""))
         return
     end
 
     local adjust_code = extract_adjustment_code(context)
     local user_adjustment = get_adjustment(adjust_code)
+
+    -- 黑名单过滤：先收集全部候选，剔掉屏蔽项；全被屏蔽则回退全部。
+    refresh_blacklist()
+    local all, visible = {}, {}
+    for cand in input:iter() do
+        all[#all + 1] = cand
+        if not is_blocked(cand) then
+            visible[#visible + 1] = cand
+        end
+    end
+    if #visible == 0 then
+        visible = all
+    end
 
     local has_unsaved_adjustment = cur_adjustment_phrase ~= nil
         and cur_adjust_offset ~= 0
@@ -395,9 +342,9 @@ function F.func(input, env)
         and adjust_code ~= ""
 
     if not has_unsaved_adjustment  -- 如果当前没有排序调整
-        and user_adjustment == nil -- 并且之前也没有自定义排序
+        and user_adjustment == nil -- 并且本次会话也没有调整记录
     then                           -- 直接 yield 并返回
-        for cand in input:iter() do yield(cand) end
+        for _, cand in ipairs(visible) do yield(cand) end
         return
     end
 
@@ -410,7 +357,7 @@ function F.func(input, env)
     local cur_raw_index = nil
 
     local in_function_mode = is_function_mode_active(context)
-    for cand in input:iter() do
+    for _, cand in ipairs(visible) do
         local text = cand.text
 
         phrase_count[text] = (phrase_count[text] or 0) + 1
@@ -434,7 +381,7 @@ function F.func(input, env)
         end
     end
 
-    -- 获取当前输入码的自定义排序项数组，并按操作时间从前到后手动排序
+    -- 获取当前输入码的本次会话调整项数组，并按操作时间从前到后排序
     local user_adjustment_list = {}
     if user_adjustment ~= nil then
         for _, info in pairs(user_adjustment) do
@@ -444,19 +391,28 @@ function F.func(input, env)
         end
         table.sort(user_adjustment_list, function(a, b) return a.updated_at < b.updated_at end)
 
-        -- 恢复至上次调整状态
+        -- 恢复本次会话内的调整状态
         for _, record in ipairs(user_adjustment_list) do
             if record.from_position ~= record.to_position then
                 local from_position, to_position = record.from_position, record.to_position
-                table.remove(candidates, from_position)
-                table.insert(candidates, to_position, record.candidate)
-                -- 修正由于移位导致的 from_position 变动
-                for idx, r in ipairs(user_adjustment_list) do
-                    local is_move_top = to_position < from_position
-                    local min_position = is_move_top and to_position or from_position
-                    local max_position = is_move_top and from_position or to_position
-                    if min_position <= r.from_position and r.from_position <= max_position then
-                        user_adjustment_list[idx].from_position = r.from_position + (is_move_top and 1 or -1)
+                local n = #candidates
+                -- 旧记录里的位置是按当时更长的候选列表记的；当前列表被前面的
+                -- 过滤器缩短后，位置可能越界。from_position 失效就跳过这条记录，
+                -- 不再移除/插入，避免 table.insert 越界导致整个翻译中断、候选栏清空。
+                local from_ok = type(from_position) == "number"
+                    and from_position >= 1 and from_position <= n
+                if from_ok then
+                    local clamped_to = math.max(1, math.min(to_position, n))
+                    table.remove(candidates, from_position)
+                    table.insert(candidates, clamped_to, record.candidate)
+                    -- 修正由于移位导致的 from_position 变动
+                    for idx, r in ipairs(user_adjustment_list) do
+                        local is_move_top = clamped_to < from_position
+                        local min_position = is_move_top and clamped_to or from_position
+                        local max_position = is_move_top and from_position or clamped_to
+                        if min_position <= r.from_position and r.from_position <= max_position then
+                            user_adjustment_list[idx].from_position = r.from_position + (is_move_top and 1 or -1)
+                        end
                     end
                 end
             end

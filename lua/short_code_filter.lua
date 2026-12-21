@@ -238,40 +238,42 @@ local function short_code_filter(input, env)
   end
 
   local seen = {}
-  local kept, dropped = 0, 0
+  local all, kept_list = {}, {}
+  local dropped = 0
 
   for cand in input:iter() do
+    all[#all + 1] = cand
     local t = get_type(cand)
-    if SKIP_TYPES[t] then
-      kept = kept + 1
+    if SKIP_TYPES[t] or candidate_allowed(segments, raw, cand) then
       if cand.text then seen[cand.text] = true end
-      yield(cand)
+      kept_list[#kept_list + 1] = cand
     else
+      dropped = dropped + 1
       local s, e = get_span(cand)
-      if s == nil then
-        kept = kept + 1
-        if cand.text then seen[cand.text] = true end
-        yield(cand)
-      else
-        local ref_len = block_length(segments, raw, s)
-        if (e - s) >= ref_len then
-          kept = kept + 1
-          if cand.text then seen[cand.text] = true end
-          yield(cand)
-        else
-          dropped = dropped + 1
-          trace(string.format("drop input=%s text=%s type=%s span=[%d,%d) ref=%d",
-                              raw, cand.text or "", t, s, e, ref_len))
-        end
-      end
+      local ref_len = block_length(segments, raw, s or 0)
+      trace(string.format("drop input=%s text=%s type=%s span=[%s,%s) ref=%d",
+                          raw, cand.text or "", t,
+                          s == nil and "?" or s, e == nil and "?" or e, ref_len))
     end
   end
 
-  trace(string.format("input=%s len=%d kept=%d dropped=%d", raw, input_len, kept, dropped))
+  -- 兜底：过滤后一个候选都不剩（例如光标前移导致前缀重译，返回的全是短码残留），
+  -- 回退输出原始候选，避免候选栏空掉；正常输入 kept>0，残留仍按原规则滤除。
+  local fallback = (#kept_list == 0 and #all > 0)
+  local out = fallback and all or kept_list
 
-  emit_tail_candidates(env, raw, segments, seen, function(cand)
+  trace(string.format("input=%s len=%d kept=%d dropped=%d%s", raw, input_len, #kept_list, dropped,
+                      fallback and " -> fallback all" or ""))
+
+  for _, cand in ipairs(out) do
     yield(cand)
-  end)
+  end
+
+  if not fallback then
+    emit_tail_candidates(env, raw, segments, seen, function(cand)
+      yield(cand)
+    end)
+  end
 end
 
 trace("module loaded")
