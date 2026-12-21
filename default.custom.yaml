@@ -1,12 +1,6 @@
-customization:
-  distribution_code_name: trime
-  distribution_version: "v3.3.9-0-g6a10567e"
-  generator: "Rime::SwitcherSettings"
-  modified_time: "Wed Mar  4 20:10:56 2026"
-  rime_version: 1.16.1
 patch:
   menu/alternative_select_labels: ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨"]
-  menu/page_size: 4
+  # menu/page_size: 4
   schema_list:
     - {schema: pinyin}
     - {schema: wubi86}
@@ -23,3 +17,6 @@ patch:
       down: "Control+k"
       reset: "Control+l"
       pin: "Control+p"
+  navigator/bindings: #滑动光标直接作用于上屏文字（嵌入式下有影响）
+    Left: noop
+    Right: noop

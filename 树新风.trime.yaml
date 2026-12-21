@@ -18,9 +18,9 @@ colors:
 #按键样式片段（仅供 __include 引用）
 blue_key: #蓝色回车键
   key_back_color: *亮蓝
-  hilited_key_back_color: *浅灰
+  hilited_key_back_color: *亮蓝
   key_text_color: *白
-  hilited_key_text_color: *黑
+  hilited_key_text_color: *白
 
 #配色方案
 preset_color_schemes:
@@ -34,7 +34,7 @@ preset_color_schemes:
     key_back_color: *白 #按键背景
     hilited_key_text_color: *黑 #高亮按键文本
     hilited_key_symbol_color: *黑40% #高亮按键符号
-    hilited_key_back_color: *浅灰 #高亮按键背景
+    hilited_key_back_color: *白 #高亮按键背景
     composing_text_color: *亮蓝 #编码态标签
   #功能键
     off_key_text_color: *黑 #功能键文本
@@ -42,7 +42,7 @@ preset_color_schemes:
     on_key_back_color: *浅灰 #功能键锁定背景
     on_key_text_color: *黑 #功能键锁定文本
     hilited_off_key_text_color: *黑 #高亮键文本
-    hilited_off_key_back_color: *浅灰 #高亮键背景
+    hilited_off_key_back_color: *中灰 #高亮键背景
   #编码
     text_color: *亮蓝 #编码
     text_back_color: *白 #编码/浮窗背景
@@ -100,8 +100,10 @@ style:
   key_symbol_offset_y: 5 #上标上下偏移
   key_hint_offset_x: 0 #下标左右偏移
   key_hint_offset_y: -6 #下标上下偏移
-  key_press_offset_x: 1.5 #按下横向偏移
-  key_press_offset_y: 1.5 #按下纵向偏移
+  key_press_offset_x: 2 #按下横向偏移
+  key_press_offset_y: 3 #按下纵向偏移
+  key_press_hide_border: false #按下隐藏边框线
+
 #键盘
   reset_ascii_mode_on_focus_change: false #焦点变更弹起软键盘时重置 ascii_mode
   horizontal_gap: 5 #按键间距
@@ -326,7 +328,7 @@ preset_keyboards:
       - {click: l, long_click: "]"}
       - {click: Right, popup: [Reset, Backward], width: 5, key_back_color: *透明, key_border: 0}
     #第三行
-      - {click: Shift_L, long_click: Shift_L, label_symbol: ' ', composing: delimiter, swipe_up: RepeatCommit, width: 12}
+      - {click: Shift_L, long_click: Shift_L, label_symbol: ' ', composing: Single_char, swipe_up: RepeatCommit, width: 12}
       - {click: z, long_click: "`", width: 11}
       - {click: x, long_click: cut}
       - {click: c, long_click: copy}
@@ -379,14 +381,14 @@ preset_keyboards:
       - {click: Right, popup: [Reset, Backward], width: 5, key_back_color: *透明, key_border: 0}
       # - {width: 5}
     #第三行
-      - {click: Shift_L, long_click: Shift_L, label_symbol: ' ', composing: delimiter, swipe_up: RepeatCommit, swipe_down: Tab, width: 14}
+      - {click: Shift_L, long_click: Shift_L, label_symbol: ' ', composing: Single_char, swipe_up: RepeatCommit, swipe_down: Tab, width: 14}
       - {click: x, label: "Z   X", long_click: cut, swipe_left: z, swipe_up: cut_all, width: 18, key_text_size: 22}
       - {click: c, label: "C   V", long_click: copy, swipe_up: copy_all, swipe_right: v, width: 18, key_text_size: 22}
       - {click: b, label: "B   N", long_click: paste, swipe_up: clipboard_window, swipe_right: n, width: 18, key_text_size: 22}
       - {click: m, long_click: select_all, swipe_up: Page_Down, swipe_down: Page_Up, width: 16, key_symbol_offset_x: 21}
       - {click: BackSpace, swipe_up: Escape, swipe_down: Delete, swipe_left: Clear, width: 16}
     #第四行
-      - {click: Keyboard_number, composing: Single_char, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 14}
+      - {click: Keyboard_number, popup: [CALCULATOR, Netdisk, TrimeWiki, Nightly, TrimeApp, MT, File_explorer, Weixin, Alipay, Jingdong, huibao, zitie, Hand_writing, Notes, Bing], width: 14}
       - {click: ",", label: " ，️", swipe_up: "?", width: 14, key_text_size: 18}
       - {click: space, width: 42}
       - {click: ".", label: " 。", swipe_up: "!", width: 14, key_text_size: 18}
@@ -413,7 +415,7 @@ preset_keyboards:
       - {click: 4, label: ghi, long_click: Home}
       - {click: 5, label: jkl, long_click: select_all}
       - {click: 6, label: mno, long_click: End}
-      - {click: Shift_L, long_click: Shift_L, label_symbol: " ", swipe_up: RepeatCommit, width: 17}
+      - {click: Shift_L, long_click: Shift_L, label_symbol: " ", composing: Single_char, swipe_up: RepeatCommit, width: 17}
     #第三行
       - {click: "/", long_click: "\\", width: 17, key_symbol_offset_x: 20}
       - {click: 7, label: pqrs, long_click: copy}
@@ -609,7 +611,7 @@ preset_keys:
   Punct_switch: {toggle: ascii_punct, send: SWITCH_CHARSET, states: [。，, ．，]}
   Orientation_switch: {toggle: _linear, send: SWITCH_CHARSET, states: [纵向, 横向]}
   Spell_switch: {toggle: 86wubi_spelling, send: SWITCH_CHARSET, states: [拆, 扌斥]}
-  Single_char: {label: 单, toggle: single_char_only, send: SWITCH_CHARSET, states: [全, 单]}
+  Single_char: {label: 单, toggle: single_char_only, send: SWITCH_CHARSET, states: ["\uE009", "\uE004"]}
 
 #trime设置
   IME_switch: {label: "\uE101", send: LANGUAGE_SWITCH} #彈出對話框選擇輸入法

@@ -45,6 +45,7 @@ engine:
     - reverse_lookup_translator
     - script_translator
   filters:
+    - lua_filter@*single_char_filter    #候选单字
     - lua_filter@*super_sequence*F   #手动调频
     - simplifier                      #用字转换
     - uniquifier                     #过滤重复候选

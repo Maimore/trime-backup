@@ -25,24 +25,21 @@ switches:
     states: [。，, .,]
   - name: zh_trad           #繁体字滤镜
     states: [简, 繁]
+  - name: _linear            #候选滑动方向
+    states: [纵, 横]
+    reset: 1
+  - name: _hide_key_symbol  #长按符号开关
+    states: [卡, 下]
+  - name: _hide_key_hint    #助记符号开关
+    states: [卡, 上]
+  - name: 86wubi_spelling   #拆分提示开关
+    states: [入, 八️]
+    reset: 0
   # - name: charset_filter     #常用字滤镜
     # states: [常, 扩]
     # reset: 0
   # - name: _hide_candidate   #候选栏开关
-    # send: Mode_switch
     # states: [态, 心]
-  - name: _linear            #影响悬浮窗滑动候选
-    states: [纵, 横]
-    reset: 1
-  - name: _hide_key_symbol  #长按符号开关
-    send: Mode_switch
-    states: [卡, 下]
-  - name: _hide_key_hint    #助记符号开关
-    send: Mode_switch
-    states: [卡, 上]
-  - name: 86wubi_spelling   #拆分提示开关
-    states: [根, 艮️]
-    reset: 0
 
 engine:    #引擎
   processors:           #处理各类按键消息
@@ -69,6 +66,7 @@ engine:    #引擎
     - table_translator   #码表翻译器（模糊键无法调频，此项禁用时翻译器多项配置将失效）
   filters:                #过滤器
     # - lua_filter@*chars_filter       #字符集过滤
+    - lua_filter@*single_char_filter    #候选单字
     - lua_filter@*super_sequence*F   #手动调频
     - simplifier         #用字转换
     - simplifier@86wubi_spelling
