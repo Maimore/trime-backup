@@ -7,8 +7,8 @@ name: wubi86
 version: "1.0"
 sort: by_weight   #按照词频排序
 # sort: original     #按照码表顺序
-# import_tables:    #加载外部码表
-  # - user         #自造词库
+import_tables:    #加载外部码表
+  - user         #自造词库
 columns:         #定义码表
   - text         #文本
   - code        #码
@@ -1334,7 +1334,8 @@ encoder:         #造词规则
 圾	fey	639
 坛	ffc	672
 圭	fff	391
-封	fff	391
+封	fff	11
+亖	fff	11
 填	ffh	742
 款	ffi	884
 圬	ffn	190
@@ -2815,7 +2816,6 @@ encoder:         #造词规则
 宄	pvb	111
 安	pvf	919
 案	pvs	703
-空	pwa	606
 穿	pwa	606
 窿	pwb	144
 突	pwd	664
@@ -3753,7 +3753,6 @@ encoder:         #造词规则
 痛	uce	715
 冯	ucg	544
 冶	uck	467
-兖	ucq	706
 疤	ucv	326
 竣	ucw	200
 瘙	ucy	606
@@ -3902,8 +3901,6 @@ encoder:         #造词规则
 妆	uvg	571
 瘦	uvh	684
 兼	uvo	648
-阋	uvq	483
-瘐	uvw	161
 阀	uwa	509
 疮	uwb	434
 疹	uwe	358
@@ -7534,6 +7531,7 @@ encoder:         #造词规则
 降水	btii	423
 降温	btij	379
 降临	btjt	394
+降噪	btkk	200
 聒噪	btkk	161
 随身听	btkr	110
 耳鼻喉科	btkt	110
@@ -12149,7 +12147,6 @@ encoder:         #造词规则
 服务台	etck	110
 用在	etdh	458
 鹏程万里	etdj	110
-腹面	etdm	213
 胳肢	etef	278
 胳膊	eteg	369
 腹肌	etem	153
@@ -13014,7 +13011,6 @@ encoder:         #造词规则
 干预	fgcb	426
 垤	fgcf	11
 干巴	fgcn	312
-博友	fgdc	357
 十大	fgdd	689
 博大	fgdd	286
 二胡	fgde	303
@@ -13030,7 +13026,6 @@ encoder:         #造词规则
 埔	fgey	11
 十堰	fgfa	287
 十载	fgfa	234
-过不去	fgfc	110
 直来直去	fgff	110
 博士	fgfg	336
 圩	fgfh	11
@@ -14577,10 +14572,10 @@ encoder:         #造词规则
 老大	ftdd	583
 才有	ftde	547
 都有	ftde	734
-教研	ftdg	366
-考古	ftdg	430
-考研	ftdg	237
-都在	ftdh	714
+考古	ftdg	237
+考研	ftdg	238
+教研	ftdg	237
+都在	ftdh	240
 老辈	ftdj	326
 老成	ftdn	130
 二重奏	ftdw	110
@@ -14588,7 +14583,7 @@ encoder:         #造词规则
 才貌	ftee	178
 老脸	ftew	130
 老土	ftff	206
-才干	ftfg	192
+才干	ftfg	240
 考场	ftfn	351
 霆	ftfp	11
 土生土长	ftft	111
@@ -16104,7 +16099,6 @@ encoder:         #造词规则
 下巴	ghcn	520
 下马	ghcn	190
 玻	ghcy	11
-下顾	ghdb	134
 正大	ghdd	396
 焉有	ghde	653
 玷辱	ghdf	171
@@ -18025,7 +18019,7 @@ encoder:         #造词规则
 天旋地转	gyfl	110
 斑块	gyfn	750
 天主教	gyft	110
-班规	gyfw	190
+班规	gyfw	100
 天衣无缝	gyfx	110
 正方形	gyga	110
 一府两院	gygb	110
@@ -20743,10 +20737,9 @@ encoder:         #造词规则
 党校	ipsu	387
 学校	ipsu	824
 学术	ipsy	636
-深长	ipta	270
 党籍	iptd	114
 学籍	iptd	271
-深知	iptd	305
+深知	iptd	105
 掌舵	ipte	110
 学徒	iptf	442
 常德	iptf	377
@@ -20766,7 +20759,6 @@ encoder:         #造词规则
 深秋	ipto	367
 掌管	iptp	231
 沉稳	iptq	263
-沉箱	ipts	256
 逃之夭夭	iptt	110
 学科	iptu	161
 党委	iptv	542
@@ -22609,6 +22601,7 @@ encoder:         #造词规则
 早读	jhyf	355
 申请	jhyg	780
 早就	jhyi	506
+早说	jhyui	500
 早衰	jhyk	182
 早市	jhym	186
 早恋	jhyo	241
@@ -25024,8 +25017,9 @@ encoder:         #造词规则
 吃饭	ktqn	571
 吃饱	ktqn	288
 唯我独尊	ktqu	110
-响铃	ktqw	698
+响铃	ktqw	198
 足智多谋	ktqy	110
+吃瓜	ktrc	184
 吃掉	ktrh	384
 呼气	ktrn	101
 吸血鬼	ktrq	110
@@ -25086,7 +25080,6 @@ encoder:         #造词规则
 咬舌	kutd	339
 啼笑	kutt	144
 咬着	kuud	318
-兄弟阋墙	kuuf	110
 中间商	kuum	110
 跆拳道	kuut	110
 吃闭门羹	kuuu	110
@@ -29435,12 +29428,12 @@ encoder:         #造词规则
 发明	ntje	514
 发行量	ntjg	110
 虱	ntji	11
-改日	ntjj	780
+改日	ntjj	200
 发电	ntjn	495
 发晕	ntjp	531
 愎	ntjt	11
 恪	ntkg	11
-改口	ntkk	171
+改口	ntkk	111
 性别	ntkl	725
 飞行员	ntkm	110
 发呆	ntks	358
@@ -30327,7 +30320,7 @@ encoder:         #造词规则
 火冒三丈	ojdd	110
 火电厂	ojdg	110
 爆破	ojdh	407
-爆胎	ojec	129
+爆胎	ojec	199
 焊	ojfh	11
 爆开	ojga	480
 爆裂	ojgq	323
@@ -30361,6 +30354,7 @@ encoder:         #造词规则
 炽烈	okgq	471
 燥	okks	11
 精忠报国	okrl	110
+燥热	okrv	198
 炽热	okrv	198
 炽	okwy	11
 烟幕	olaj	157
@@ -30471,7 +30465,6 @@ encoder:         #造词规则
 断线	onxg	181
 断绝	onxq	186
 断弦	onxy	566
-断离	onyb	116
 烬	onyu	11
 断言	onyy	359
 火葬	ooag	224
@@ -30828,7 +30821,8 @@ encoder:         #造词规则
 粉红	owxa	449
 烨	owxf	11
 粉丝	owxx	541
-焓	owyk	11
+断舍离	owyb	110
+焓	owyk	10
 粉底	owyq	299
 灯红酒绿	oxix	110
 糨	oxkj	11
@@ -33510,14 +33504,14 @@ encoder:         #造词规则
 销售	qiwy	806
 乌漆麻黑	qiyl	110
 销户	qiyn	378
-镗床	qiys	125
+镗床	qiys	100
 乐谱	qiyu	112
 象牙	qjah	374
 郇	qjbh	10
 名师出高徒	qjbt	110
 象限	qjbv	577
 铿	qjcf	11
-锡矿	qjdy	148
+锡矿	qjdy	100
 金蝉脱壳	qjef	110
 象	qjeu	11
 锂	qjfg	11
@@ -33525,19 +33519,16 @@ encoder:         #造词规则
 象形	qjga	137
 锝	qjgf	11
 钽	qjgg	10
-龟裂	qjgq	846
+龟裂	qjgq	116
 锂电池	qjib	110
-旬日	qjjj	289
 锂电	qjjn	163
 镘	qjlc	11
-龟甲	qjlh	654
+龟甲	qjlh	154
 饱暖思淫欲	qjlw	110
-龟山	qjmm	442
 龟	qjnb	11
 猖獗	qjqd	272
 猖狂	qjqg	196
 猩猩	qjqj	257
-龟兔	qjqk	101
 锡	qjqr	11
 铿锵	qjqu	341
 象棋	qjsa	306
@@ -33923,14 +33914,13 @@ encoder:         #造词规则
 包宿	qnpw	420
 狼心狗肺	qnqe	110
 乌龟	qnqj	317
-饭锅	qnqk	136
 馏	qnql	11
 馅饼	qnqn	243
 饥饿	qnqn	243
 饭馆	qnqn	243
 饱	qnqn	11
-乌金	qnqq	265
-馋猫	qnqt	719
+乌金	qnqq	165
+馋猫	qnqt	119
 馋	qnqu	11
 馅	qnqv	11
 饮	qnqw	11
@@ -34272,7 +34262,7 @@ encoder:         #造词规则
 铁床	qrys	386
 锦州	qryt	338
 锦旗	qryt	141
-金牛座	qryw	110
+金牛座	qryw	100
 弑	qsaa	11
 杀戒	qsaa	109
 钉鞋	qsaf	161
@@ -34520,7 +34510,7 @@ encoder:         #造词规则
 狗	qtqk	11
 钢筋铁骨	qtqm	110
 狍	qtqn	11
-锈蚀	qtqn	109
+锈蚀	qtqn	280
 多种多样	qtqs	110
 狡猾	qtqt	307
 狐狸	qtqt	307
@@ -34581,23 +34571,21 @@ encoder:         #造词规则
 卿	qtvb	11
 狂怒	qtvc	643
 狠	qtve	11
-犹如	qtvk	419
+犹如	qtvk	119
 犰	qtvn	11
 狐媚	qtvn	119
 猊	qtvq	11
 儿媳	qtvt	381
 儿女	qtvv	482
-狗仔	qtwb	326
-独创	qtwb	301
+狗仔	qtwb	100
+独创	qtwb	120
 狯	qtwc	11
 猴	qtwd	11
 狂傲	qtwg	231
-狠命	qtwg	372
-猃	qtwi	11
+猃	qtwi	10
 猞	qtwk	11
-狐仙	qtwm	755
-猛追	qtwn	560
-犯傻	qtwt	228
+狐仙	qtwm	115
+犯傻	qtwt	128
 狳	qtwt	11
 犯人	qtww	146
 狠人	qtww	354
@@ -35036,8 +35024,7 @@ encoder:         #造词规则
 撕	radr	11
 找碴	rads	138
 撕碎	rady	155
-捞月	raee	223
-搭腔	raep	460
+搭腔	raep	160
 拔苗助长	raet	110
 撒	raet	11
 撒腿	raev	473
@@ -35572,8 +35559,7 @@ encoder:         #造词规则
 摇铃	reqw	371
 后脑勺	reqy	110
 摇把	rerc	168
-摇撼	rerd	293
-援兵	rerg	805
+援兵	rerg	105
 扔掉	rerh	301
 摇摆	rerl	313
 摇	rerm	11
@@ -35583,20 +35569,17 @@ encoder:         #造词规则
 拥护	rery	339
 拥挤	rery	346
 授权	resc	668
-摇椅	resd	624
+摇椅	resd	124
 摇杆	resf	124
-摇醒	resg	497
 摇橹	resq	169
 搜肠刮肚	rete	110
-授徒	retf	428
-授牌	reth	793
+授牌	reth	113
 摇篮	retj	333
 摇身	retm	111
 授衔	retq	262
 拥入	rety	105
 摇头	reud	434
 授意	reuj	196
-授奖	reuq	274
 拥立	reuu	394
 热胀冷缩	reux	110
 授命	rewg	178
@@ -37128,7 +37111,6 @@ encoder:         #造词规则
 拘禁	rqss	144
 换季	rqtb	218
 捣乱	rqtd	210
-欣逢	rqtd	172
 换行	rqtf	359
 换算	rqth	292
 挣得	rqtj	117
@@ -37306,7 +37288,6 @@ encoder:         #造词规则
 折椅	rrsd	161
 折桂	rrsf	740
 白醋	rrsg	545
-白相	rrsh	593
 拍档	rrsi	171
 拖拉机	rrsm	110
 白杨	rrsn	207
@@ -37540,9 +37521,8 @@ encoder:         #造词规则
 揭竿而起	rtdf	110
 手感	rtdg	367
 括	rtdg	11
-插在	rtdh	335
+插在	rtdh	135
 挢	rtdj	10
-插页	rtdm	202
 搬	rtec	11
 皓月	rtee	211
 手脚	rtef	361
@@ -42880,7 +42860,7 @@ encoder:         #造词规则
 千差万别	tudk	110
 简历	tudl	590
 积善成德	tudt	110
-冬月	tuee	108
+冬月	tuee	110
 箭	tuej	11
 税款	tuff	246
 科	tufh	11
@@ -42956,7 +42936,6 @@ encoder:         #造词规则
 箭头	tuud	203
 税前	tuue	214
 冬装	tuuf	111
-简装	tuuf	111
 自闭症	tuug	110
 简单	tuuj	765
 简章	tuuj	455
@@ -45092,7 +45071,6 @@ encoder:         #造词规则
 盗版	uqth	419
 酱香	uqtj	237
 净身	uqtm	500
-交管	uqtp	241
 交税	uqtu	182
 次第	uqtx	540
 交往	uqty	511
@@ -47203,8 +47181,7 @@ encoder:         #造词规则
 创办	wblw	461
 创收	wbnh	178
 创业	wbog	686
-他杀	wbqs	230
-仓猝	wbqt	259
+他杀	wbqs	130
 仓皇	wbrg	102
 刽子手	wbrt	110
 保险柜	wbsa	110
@@ -48619,7 +48596,6 @@ encoder:         #造词规则
 仰角	wqqe	493
 爹	wqqq	11
 侈	wqqy	11
-你看	wqrh	631
 斧	wqrj	11
 偬	wqrn	10
 仰拍	wqrr	102
@@ -49013,7 +48989,7 @@ encoder:         #造词规则
 任命	wtwg	428
 作保	wtwk	282
 八仙	wtwm	210
-作假	wtwn	157
+作假	wtwn	200
 任何	wtws	878
 任凭	wtwt	256
 作伴	wtwu	180
@@ -49897,7 +49873,6 @@ encoder:         #造词规则
 依次	wyuq	441
 集资	wyuq	279
 令尊	wyus	265
-俯首	wyut	202
 停产	wyut	368
 食道	wyut	311
 偏门	wyuy	426
@@ -52252,7 +52227,7 @@ encoder:         #造词规则
 谠	yipq	10
 就寝	yipu	345
 应急	yiqv	515
-应援	yire	471
+应援	yire	111
 就近	yirp	340
 应邀	yiry	314
 应酬	yisg	259

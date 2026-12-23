@@ -375,7 +375,7 @@ preset_keyboards:
       - {click: Left, popup: [Pin, Forward], width: 5, key_back_color: *透明, key_border: 0}
       - {click: a, label: "A   S", long_click: "(){Left}", swipe_right: s, swipe_down: 6, width: 18, key_text_size: 22}
       - {click: d, label: "D   F", long_click: "@", swipe_up: Date, swipe_right: f, swipe_down: 7, width: 18, key_text_size: 22}
-      - {click: g, label: "G   H", long_click: '"', swipe_right: h, swipe_down: 8, width: 18, key_text_size: 22}
+      - {click: g, label: "G   H", long_click: '"', swipe_up: ChineseTime, swipe_right: h, swipe_down: 8, width: 18, key_text_size: 22}
       - {click: j, label: "J   K", long_click: "/", swipe_up: ChineseDate, swipe_right: k, swipe_down: 9, width: 18, key_text_size: 22}
       - {click: l, long_click: "#", swipe_left: Ⅰ, swipe_right: Ⅱ, swipe_down: 0, width: 17}
       - {click: Right, popup: [Reset, Backward], width: 5, key_back_color: *透明, key_border: 0}
@@ -392,7 +392,7 @@ preset_keyboards:
       - {click: ",", label: " ，️", swipe_up: "?", width: 14, key_text_size: 18}
       - {click: space, width: 42}
       - {click: ".", label: " 。", swipe_up: "!", width: 14, key_text_size: 18}
-      - {click: Return, popup: [Theme_settings, set_theme,Keyboard_floating], width: 16, __include: /blue_key}
+      - {click: Return, popup: [Theme_settings, set_theme, Keyboard_floating], width: 16, __include: /blue_key}
     name: "五笔86双键"
 
   pinyin_jiugong:
@@ -575,7 +575,7 @@ preset_keys:
   RepeatCommit: {label: "\uE18A", command: commit, option: "%1$s"} #重拨
 
 #切换键盘
-  Keyboard_floating: {label: "\uE1C3", send: FUNCTION, command: floating_keyboard}
+  Keyboard_floating: {label: "ic@aspect-ratio", send: FUNCTION, command: floating_keyboard}
   Keyboard_layout: {label: "\uE101", functional: false, send: Eisu_toggle, select: layout}
   Keyboard_pinyin_jiugong: {label: "\uE10E", functional: false, send: Eisu_toggle, select: pinyin_jiugong}
   Keyboard_wubi86_double_key: {label: "\uE10D", functional: false, send: Eisu_toggle, select: wubi86_double_key}
@@ -611,7 +611,7 @@ preset_keys:
   Punct_switch: {toggle: ascii_punct, send: SWITCH_CHARSET, states: [。，, ．，]}
   Orientation_switch: {toggle: _linear, send: SWITCH_CHARSET, states: [纵向, 横向]}
   Spell_switch: {toggle: 86wubi_spelling, send: SWITCH_CHARSET, states: [拆, 扌斥]}
-  Single_char: {label: 单, toggle: single_char_only, send: SWITCH_CHARSET, states: ["\uE009", "\uE004"]}
+  Single_char: {label: 单, toggle: single_char_only, send: SWITCH_CHARSET, states: [全, 单]}
 
 #trime设置
   IME_switch: {label: "\uE101", send: LANGUAGE_SWITCH} #彈出對話框選擇輸入法
@@ -636,9 +636,11 @@ preset_keys:
   pinyin_jiugong_scheme: {label: "\uE10E", send: Shift+Control+9}  #一键切九宫拼音方案
 
 #trime命令
-  ChineseDate: {label: '农历', send: FUNCTION, command: date, option: 'zh_CN@calendar=chinese'}
-  Date: {label: 日期, send: FUNCTION, command: date, option: "yyyy年MM月dd日"}
-  Time: {label: 時間, send: FUNCTION, command: date, option: "HH:mm"}
+  ChineseDate: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese |U({生肖})年MMMd\n|{节气}·{三伏}{数九}\n|{倒计时中国}{中国节日}"}
+  ChineseTime: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese {时辰}时{刻}|{更点}"}
+  Date: {label: 日期, send: FUNCTION, command: date, option: "zh_CN@calendar=gregorian y年M月d日 EEEE {倒计时外国}{外国节日}"} 
+  # Date: {label: 日期, send: FUNCTION, command: date, option: "yyyy年MM月dd日"}
+  Time: {label: 时间, send: FUNCTION, command: date, option: "HH:mm"} #a hh ss S
   TrimeApp: {label: "\uE03E", send: FUNCTION, command: run, option: "com.osfans.trime.tree"} #運行程序: run 包名
   TrimeCmp: {label: 組件, send: FUNCTION, command: run, option: "com.osfans.trime/.ui.main.PrefMainActivity"} #運行程序指定組件: run 包名/組件名
   TrimeWiki: {command: run, label: "\uE11B", option: "https://github.com/osfans/trime/wiki/Theme-Configuration-(New)", send: FUNCTION} #trime详解
