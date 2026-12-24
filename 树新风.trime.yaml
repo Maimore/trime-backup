@@ -346,10 +346,10 @@ preset_keyboards:
     name: "26键默认布局"
 
   ascii:
-    ascii_mode: 1
-    lock: false
     __include: /preset_keyboards/default
     __patch: 
+      "ascii_mode": 1
+      "lock": false
       "keys/@32/hint": "\uE073"
       "ascii_keyboard": ~
     name: "26键英文字母"
@@ -431,10 +431,10 @@ preset_keyboards:
     name: "拼音九宫"
 
   number:
-    ascii_mode: 1
-    lock: false
     __include: /preset_keyboards/pinyin_jiugong
     __patch: 
+      "ascii_mode": 1
+      "lock": false
       "keys/@4/click": Keyboard_ascii
       "keys/@7/swipe_right": ':'
       "keys/@15":
@@ -636,9 +636,9 @@ preset_keys:
   pinyin_jiugong_scheme: {label: "\uE10E", send: Shift+Control+9}  #一键切九宫拼音方案
 
 #trime命令
-  ChineseDate: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese |U({生肖})年MMMd\n|{节气}·{三伏}{数九}\n|{倒计时中国}{中国节日}"}
+  ChineseDate: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese |U({生肖})年MMMd\n|{节气} {三伏}{数九}\n|{倒计时中国}{中国节日}"}
   ChineseTime: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese {时辰}时{刻}|{更点}"}
-  Date: {label: 日期, send: FUNCTION, command: date, option: "zh_CN@calendar=gregorian y年M月d日 EEEE {倒计时外国}{外国节日}"} 
+  Date: {label: 日期, send: FUNCTION, command: date, option: "zh_CN@calendar=gregorian y年M月d日 EEEE | {倒计时外国}{外国节日}"} 
   # Date: {label: 日期, send: FUNCTION, command: date, option: "yyyy年MM月dd日"}
   Time: {label: 时间, send: FUNCTION, command: date, option: "HH:mm"} #a hh ss S
   TrimeApp: {label: "\uE03E", send: FUNCTION, command: run, option: "com.osfans.trime.tree"} #運行程序: run 包名
