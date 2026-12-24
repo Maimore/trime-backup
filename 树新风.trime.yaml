@@ -348,10 +348,10 @@ preset_keyboards:
   ascii:
     __include: /preset_keyboards/default
     __patch: 
-      "ascii_mode": 1
-      "lock": false
+      ascii_mode: 1
+      lock: false
+      ascii_keyboard: ~
       "keys/@32/hint": "\uE073"
-      "ascii_keyboard": ~
     name: "26键英文字母"
 
   wubi86_double_key:
@@ -432,9 +432,9 @@ preset_keyboards:
 
   number:
     __include: /preset_keyboards/pinyin_jiugong
-    __patch: 
-      "ascii_mode": 1
-      "lock": false
+    __patch:
+      ascii_mode: 1
+      lock: false
       "keys/@4/click": Keyboard_ascii
       "keys/@7/swipe_right": ':'
       "keys/@15":
@@ -467,7 +467,7 @@ preset_keyboards:
       - {click: pinyin_scheme, hint: 拼音, key_text_size: 33}
       - {width: 100, height: 19}
       - {width: 38}
-      - {click: Keyboard_default, label: "\uE04A", height: 20, key_text_offset_y: 1, key_border: 0, round_corner: 33}
+      - {click: Keyboard_default, label: "\uE04A", height: 20, key_text_offset_y: 0.1, key_border: 0, round_corner: 33}
       - {width: 100, height: 6}
     name: "键盘布局"
 

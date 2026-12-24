@@ -5083,7 +5083,7 @@ encoder:         #造词规则
 靳	afrh	11
 甘泉	afri	155
 劳教所	afrn	110
-鞭打	afrs	105
+鞭打	afrs	111
 鞋垫	afrv	135
 鞋柜	afsa	102
 甘醇	afsg	133
@@ -5093,7 +5093,6 @@ encoder:         #造词规则
 著	aftj	11
 鞒	aftj	10
 鞠躬	aftm	283
-著称	aftq	307
 落地生根	afts	110
 邯郸	afuj	181
 蔷	afuk	11
@@ -19502,17 +19501,17 @@ encoder:         #造词规则
 潜伏	ifwd	314
 潜	ifwj	11
 渺无人烟	ifwo	110
-法人	ifww	341
+法人	ifww	111
 潮红	ifxa	103
-法旨	ifxj	180
+法旨	ifxj	110
 法纪	ifxn	178
 尘缘	ifxx	206
 法语	ifyg	450
 济南市	ifym	110
 法盲	ifyn	212
-污迹	ifyo	469
+污迹	ifyo	169
 法庭	ifyt	430
-潮州	ifyt	384
+潮州	ifyt	184
 法郎	ifyv	114
 法文	ifyy	272
 清蒸	igab	260
@@ -37523,6 +37522,7 @@ encoder:         #造词规则
 拖地	rtfb	160
 郫	rtfb	11
 手动	rtfc	494
+拖动	rtfc	494
 托运	rtfc	273
 搬运	rtfc	348
 拖垮	rtfd	139
@@ -38374,7 +38374,6 @@ encoder:         #造词规则
 护胸	ryeq	301
 护膝	ryes	733
 护腿	ryev	731
-撤去	ryfc	149
 抗震	ryfd	532
 搞垮	ryfd	781
 护士	ryfg	472
@@ -38709,7 +38708,7 @@ encoder:         #造词规则
 顶包	sdqn	143
 顶多	sdqq	486
 树大招风	sdrm	110
-棒打	sdrs	126
+棒打	sdrs	110
 顶撞	sdru	616
 橱柜	sdsa	359
 枯树	sdsc	259
