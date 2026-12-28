@@ -4,12 +4,14 @@
 -- ctrl+k 后移
 -- ctrl/l 重置
 -- ctrl+p 置顶
--- /txql 清除本次会话的调序记录
+-- /txql 清除调序记录
 --
 -- 说明：
---   * 调序记录只放在内存里，仅本次会话 / 当前输入生效；
---   * 不打开 LevelDB、不读写 sequence 文件，不恢复上次的持久化旧记录；
---   * 重启输入法（或重载方案）后记录自动清空。
+--   * 调序记录按输入码保存到 rime/sequence_adjustment.txt（与 blacklist.txt 同目录），
+--     一行一条：code <TAB> key <TAB> to_position <TAB> updated_at；
+--   * 每次置顶/前移/后移/重置都会重写该文件，重启输入法后仍然生效；
+--   * /txql 清空记录时会同时删掉这个文件；
+--   * 不打开 LevelDB、不读写 rime 自带的 sequence 文件。
 
 -- 处理器返回值（原 wanxiang.lua 公共库内联）
 local RIME_PROCESS_RESULTS = {
@@ -141,14 +143,92 @@ local cur_adjust_offset = 0
 local in_pin_mode = false
 
 -- 会话内调序记录：session_adjustment[code][key] = { to_position, updated_at }
--- 只在内存中存活，不落库、不写文件。
+-- 内存副本；增删时同步写入 rime/sequence_adjustment.txt，重启输入法后从文件恢复。
 ---@type table<string, table<string, { to_position: integer, updated_at: integer }>>
 local session_adjustment = {}
+
+-- 调序记录文件：与黑名单同目录，TSV 一行一条
+local ADJUST_NAME = "sequence_adjustment.txt"
+local adjust_loaded = false
+
+local function adjust_path()
+    return bl_dir() .. "/" .. ADJUST_NAME
+end
+
+local function adjust_escape(s)
+    return (tostring(s):gsub("[\\\t\r\n]", function(c)
+        if c == "\t" then return "\\t" end
+        if c == "\r" then return "\\r" end
+        if c == "\n" then return "\\n" end
+        return "\\\\"
+    end))
+end
+
+local function adjust_unescape(s)
+    return (s:gsub("\\(.)", function(c)
+        if c == "t" then return "\t" end
+        if c == "r" then return "\r" end
+        if c == "n" then return "\n" end
+        return c
+    end))
+end
+
+local function adjust_write()
+    local path = adjust_path()
+    local f = io.open(path, "w")
+    if not f then
+        log.warning("[sequence] 调序记录写入失败: " .. path)
+        return
+    end
+    f:write("# code\tkey\tto_position\tupdated_at\n")
+    for code, bucket in pairs(session_adjustment) do
+        for key, info in pairs(bucket) do
+            f:write(adjust_escape(code), "\t", adjust_escape(key), "\t",
+                tostring(info.to_position or 1), "\t", tostring(info.updated_at or 0), "\n")
+        end
+    end
+    f:close()
+end
+
+local function adjust_load()
+    if adjust_loaded then return end
+    adjust_loaded = true
+    local path = adjust_path()
+    local f = io.open(path, "r")
+    if not f then return end
+    local count = 0
+    for line in f:lines() do
+        local trimmed = line:match("^%s*(.-)%s*$")
+        if trimmed ~= "" and trimmed:sub(1, 1) ~= "#" then
+            local code, key, pos, ts = trimmed:match("^([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)$")
+            if not code then
+                code, key, pos = trimmed:match("^([^\t]*)\t([^\t]*)\t([^\t]*)$")
+            end
+            local position = tonumber(pos)
+            if code and key and code ~= "" and key ~= "" and position and position >= 1 then
+                local real_code = adjust_unescape(code)
+                local bucket = session_adjustment[real_code]
+                if not bucket then
+                    bucket = {}
+                    session_adjustment[real_code] = bucket
+                end
+                bucket[adjust_unescape(key)] = {
+                    to_position = position,
+                    updated_at = tonumber(ts) or 0,
+                }
+                count = count + 1
+            end
+        end
+    end
+    f:close()
+    log.info(string.format("[sequence] 载入调序记录 %d 条: %s", count, path))
+end
 
 ---@param code string 当前输入码
 ---@return table<string, { to_position: integer, updated_at: integer, from_position?: integer, candidate?: Candidate}> | nil
 local function get_adjustment(code)
     if code == "" or code == nil then return nil end
+    adjust_load()
     return session_adjustment[code]
 end
 
@@ -156,7 +236,7 @@ end
 ---@param adjust_key string | number 匹配键，为候选索引（命令模式），或候选词（普通模式）
 ---@param to_position integer | nil 目标位置，`nil` 为从记录中移除该条
 ---@param timestamp? number 操作时间戳，默认当前时间
-local function save_adjustment(code, adjust_key, to_position, timestamp)
+local function save_adjustment_memory(code, adjust_key, to_position, timestamp)
     if code == "" or code == nil then return end
 
     local key = tostring(adjust_key)
@@ -192,6 +272,16 @@ local function save_adjustment(code, adjust_key, to_position, timestamp)
     }
 end
 
+---@param code string 匹配的输入码
+---@param adjust_key string | number 匹配键
+---@param to_position integer | nil 目标位置，`nil` 为移除该条记录
+---@param timestamp? number 操作时间戳
+local function save_adjustment(code, adjust_key, to_position, timestamp)
+    adjust_load()
+    save_adjustment_memory(code, adjust_key, to_position, timestamp)
+    adjust_write()
+end
+
 ---从 context 中获取当前排序匹配码
 ---@param context Context
 ---@return string
@@ -206,7 +296,9 @@ end
 --- 清空本次会话的调序记录
 local function clear_database()
     session_adjustment = {}
-    log.info("[super_sequence] 已清空本次会话的调序记录")
+    adjust_loaded = true
+    os.remove(adjust_path())
+    log.info("[super_sequence] 已清空调序记录并删除 " .. adjust_path())
 end
 
 ---执行排序调整
