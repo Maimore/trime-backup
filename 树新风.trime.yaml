@@ -81,9 +81,9 @@ style:
   candidate_border: 1 #候选区边框线宽
   candidate_border_round: 15 #候选区边框圆角
 #提示
-  comment_text_size: 7 #提示字号
+  comment_text_size: 10 #提示字号
   comment_height: 10 #（调节候选上下空间）
-  comment_position: overlay #位置right/top/overlay
+  comment_position: right #位置right/top/overlay
   comment_vertical_bias: 1.1 #提示垂直偏移
 #按键
   key_width: 10 #键宽
@@ -316,7 +316,7 @@ preset_keyboards:
       - {click: o, long_click: 9}
       - {click: p, long_click: 0}
     #第二行
-      - {click: Left, popup: [Pin, Forward], width: 5, key_back_color: *透明, key_border: 0}
+      - {click: Left, width: 5, key_back_color: *透明, key_border: 0}
       - {click: a, long_click: select_all}
       - {click: s, long_click: "/"}
       - {click: d, long_click: "\\"}
@@ -326,7 +326,7 @@ preset_keyboards:
       - {click: j, long_click: "'"}
       - {click: k, long_click: "["}
       - {click: l, long_click: "]"}
-      - {click: Right, popup: [Reset, Backward], width: 5, key_back_color: *透明, key_border: 0}
+      - {click: Right, width: 5, key_back_color: *透明, key_border: 0}
     #第三行
       - {click: Shift_L, long_click: Shift_L, label_symbol: ' ', composing: Single_char, swipe_up: RepeatCommit, width: 12}
       - {click: z, long_click: "`", width: 11}
@@ -372,13 +372,13 @@ preset_keyboards:
       - {click: o, label: "O   P", long_click: "、", swipe_right: p, swipe_down: 5, key_text_size: 22}
     #第二行
       # - {width: 5}
-      - {click: Left, popup: [Pin, Forward], width: 5, key_back_color: *透明, key_border: 0}
+      - {click: Left, width: 5, key_back_color: *透明, key_border: 0}
       - {click: a, label: "A   S", long_click: "(){Left}", swipe_right: s, swipe_down: 6, width: 18, key_text_size: 22}
       - {click: d, label: "D   F", long_click: "@", swipe_up: Date, swipe_right: f, swipe_down: 7, width: 18, key_text_size: 22}
       - {click: g, label: "G   H", long_click: '"', swipe_up: ChineseTime, swipe_right: h, swipe_down: 8, width: 18, key_text_size: 22}
       - {click: j, label: "J   K", long_click: "/", swipe_up: ChineseDate, swipe_right: k, swipe_down: 9, width: 18, key_text_size: 22}
       - {click: l, long_click: "#", swipe_left: Ⅰ, swipe_right: Ⅱ, swipe_down: 0, width: 17}
-      - {click: Right, popup: [Reset, Backward], width: 5, key_back_color: *透明, key_border: 0}
+      - {click: Right, width: 5, key_back_color: *透明, key_border: 0}
       # - {width: 5}
     #第三行
       - {click: Shift_L, long_click: Shift_L, label_symbol: ' ', composing: Single_char, swipe_up: RepeatCommit, swipe_down: Tab, width: 14}
@@ -575,6 +575,7 @@ preset_keys:
   RepeatCommit: {label: "\uE18A", command: commit, option: "%1$s"} #重拨
 
 #切换键盘
+  # Keyboard_switch: {toggle: _switch_keyboard, send: SWITCH_CHARSET, states: [.schema, .ascii], option_styles: [中, En]}
   Keyboard_floating: {label: "ic@aspect-ratio", send: FUNCTION, command: floating_keyboard}
   Keyboard_layout: {label: "\uE101", functional: false, send: Eisu_toggle, select: layout}
   Keyboard_pinyin_jiugong: {label: "\uE10E", functional: false, send: Eisu_toggle, select: pinyin_jiugong}

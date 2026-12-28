@@ -6,9 +6,9 @@
 name: wubi86
 version: "1.0"
 sort: by_weight   #按照词频排序
-# sort: original     #按照码表顺序
+#sort: original     #按照码表顺序
 import_tables:    #加载外部码表
-  - user         #自造词库
+  - user.wubi86_double_key    #自造词库
 columns:         #定义码表
   - text         #文本
   - code        #码
@@ -407,7 +407,7 @@ encoder:         #造词规则
 煌	or	127
 灯	os	320
 烽	ot	250
-料	ou	541
+烂	ou	541
 娄	ov	294
 粉	ow	378
 米	oy	611
@@ -5205,7 +5205,6 @@ encoder:         #造词规则
 牙齿	ahhw	401
 牙龈	ahhw	163
 菽	ahic	10
-牙尖	ahid	163
 雅洁	ahif	160
 雅兴	ahiw	510
 苫	ahkf	10
@@ -8050,7 +8049,6 @@ encoder:         #造词规则
 驿道	ccut	419
 叠好	ccvb	688
 双刃	ccvy	210
-双全	ccwg	309
 桑拿	ccwg	303
 双侧	ccwm	146
 双休	ccws	105
@@ -10955,7 +10953,6 @@ encoder:         #造词规则
 帮派	dtir	244
 大敌当前	dtiu	110
 故里	dtjf	287
-故曰	dtjh	107
 寿星	dtjt	145
 硌	dtkg	11
 故园	dtlf	174
@@ -14626,7 +14623,6 @@ encoder:         #造词规则
 教唆	ftkc	413
 孝顺	ftkd	229
 霉味	ftkf	538
-老路	ftkh	155
 二重唱	ftkj	110
 雨刮器	ftkk	110
 教员	ftkm	203
@@ -15639,7 +15635,6 @@ encoder:         #造词规则
 青草	geaj	248
 表功	geal	201
 青黄	geam	110
-不胜其烦	geao	110
 青葱	geaq	149
 环肥燕瘦	geau	110
 敷药	geax	128
@@ -18620,7 +18615,6 @@ encoder:         #造词规则
 觇	hkmq	11
 战败	hkmt	177
 占居	hknd	288
-战情	hkng	115
 乩	hknn	11
 战局	hknn	198
 点发	hknt	195
@@ -19051,9 +19045,6 @@ encoder:         #造词规则
 学艺不精	iago	110
 满	iagw	11
 举世瞩目	iahh	110
-满目	iahh	216
-港督	iahi	247
-满桌	iahj	767
 满眼	iahv	241
 洪涝	iaia	358
 浇灌	iaia	167
@@ -19511,7 +19502,6 @@ encoder:         #造词规则
 法盲	ifyn	212
 污迹	ifyo	169
 法庭	ifyt	430
-潮州	ifyt	184
 法郎	ifyv	114
 法文	ifyy	272
 清蒸	igab	260
@@ -21104,15 +21094,11 @@ encoder:         #造词规则
 酒坊	isfy	415
 没想到	isgc	110
 酒	isgg	11
-洒下	isgh	109
-漆画	isgl	267
 湮灭	isgo	117
 举棋不定	isgp	110
 漆皮	ishc	136
 湘	ishg	11
-河上	ishh	206
 湘江	isia	182
-河池	isib	319
 河滩	isic	805
 淅沥	isid	173
 漂浮	isie	327
@@ -22147,7 +22133,7 @@ encoder:         #造词规则
 坚固	jcld	330
 紧贴	jcmh	301
 贤	jcmu	11
-坚壁	jcnk	202
+竖屏	jcnu	110
 肾炎	jcoo	244
 坚守	jcpf	351
 坚定	jcpg	505
@@ -23905,8 +23891,8 @@ encoder:         #造词规则
 囔	kgke	11
 哭天喊地	kgkf	110
 唔	kgkg	11
-吓唬	kgkh	577
-咧嘴	kgkh	577
+吓唬	kgkh	440
+咧嘴	kgkh	440
 嗝	kgkh	11
 践踏	kgki	248
 喇	kgkj	11
@@ -23982,12 +23968,10 @@ encoder:         #造词规则
 路子	khbb	344
 蹑	khbc	11
 跟随	khbd	520
-中卫	khbg	180
+中卫	khbg	110
 贵阳	khbj	504
-中职	khbk	187
-跨出	khbm	174
 跳出	khbm	331
-遗孤	khbr	833
+遗孤	khbr	133
 路障	khbu	767
 中队	khbw	293
 忠勇	khce	524
@@ -24108,18 +24092,18 @@ encoder:         #造词规则
 中游	khiy	112
 中坚	khjc	189
 中暑	khjf	225
-跑题	khjg	289
+跑题	khjg	489
 中日	khjj	130
 路遇	khjm	144
 蹋	khjn	11
 踢	khjr	11
 踝	khjs	11
 遗照	khjv	450
-蹊跷	khkh	192
-跟踪	khkh	192
-跳跃	khkh	192
-跑路	khkh	192
-踊跃	khkh	192
+跑路	khkh	489
+跟踪	khkh	489
+跳跃	khkh	489
+蹊跷	khkh	489
+踊跃	khkh	489
 路口	khkk	487
 遗嘱	khkn	188
 咔嚓	khkp	164
@@ -28428,7 +28412,6 @@ encoder:         #造词规则
 惰性	ndnt	249
 居心	ndny	104
 忧心	ndny	371
-忧烦	ndod	131
 恢	ndoy	11
 居家	ndpe	640
 居室	ndpg	458
@@ -30088,28 +30071,27 @@ encoder:         #造词规则
 糅	ocbs	11
 糁	ocde	11
 粑粑	ococ	466
-糅合	ocwg	740
+糅合	ocwg	140
 烦劳	odap	305
-类聚	odbc	675
 粝	oddn	11
 燎原	oddr	185
 煳	odeg	11
 糊	odeg	11
 类型	odga	788
-糊弄	odga	788
+糊弄	odga	288
 烦琐	odgi	155
-烦死	odgq	227
-类目	odhh	421
+类目	odhh	121
 糊涂	odiw	392
 烦躁	odkh	314
 糊口	odkk	195
 类别	odkl	734
 类同	odmg	649
 烦	odmy	11
-烦忧	odnd	769
-烦恼	odny	541
+烦忧	odnd	169
+烦恼	odny	241
 烦扰	odrd	112
 烟灰缸	odrm	110
+烂大街	odtf	110
 燎	odui	11
 烦闷	odun	114
 类似	odwn	649
@@ -30162,7 +30144,7 @@ encoder:         #造词规则
 灶膛	ofei	190
 烤干	offg	351
 断垣残壁	ofgn	110
-灶具	ofhw	178
+灶具	ofhw	100
 迷魂汤	ofin	110
 烤鸭	oflq	295
 烤肉	ofmw	324
@@ -30734,12 +30716,9 @@ encoder:         #造词规则
 焖	ouny	11
 糍粑	ouoc	154
 烂糊	ouod	187
-粒粒	ouou	182
 料定	oupg	171
 烂醉	ousg	126
 料想	oush	111
-粒状	ouud	124
-火辣辣	ouug	110
 爆冷门	ouuy	110
 糍	ouxx	11
 烂熟	ouyb	162
@@ -30988,13 +30967,13 @@ encoder:         #造词规则
 宠辱不惊	pdgn	110
 寄来	pdgo	156
 割裂	pdgq	279
-害死	pdgq	278
+害死	pdgq	178
 割	pdhj	11
 害	pdhk	11
 豁	pdhk	11
 富春江	pdia	110
 宁夏省	pdit	110
-害虫	pdjh	363
+害虫	pdjh	113
 祸在旦夕	pdjq	110
 突破口	pdkk	110
 豁口	pdkk	210
@@ -31164,7 +31143,7 @@ encoder:         #造词规则
 完整	pfgk	253
 寓教于乐	pfgq	110
 冥顽不灵	pfgv	110
-空无一人	pfgw	110
+空无一人	pfgw	120
 塞上	pfhh	146
 守旧	pfhj	104
 守法	pfif	486
@@ -31970,20 +31949,20 @@ encoder:         #造词规则
 实达	pudp	190
 富兰克林	puds	110
 实	pudu	11
-初春	pudw	316
+初春	pudw	116
 被服	pueb	103
 初月	puee	384
 裤脚	puef	669
 补助	pueg	427
 被爱	puep	338
-袒胸	pueq	516
+袒胸	pueq	116
 裤腰	pues	136
 实用	puet	678
 衫	puet	11
 裤腿	puev	779
 实地	pufb	435
 被动	pufc	432
-褂	pufh	11
+褂	pufh	12
 补救	pufi	271
 褚	pufj	11
 裸露	pufk	366
@@ -33764,7 +33743,6 @@ encoder:         #造词规则
 钠灯	qmos	321
 负数	qmov	123
 铅字	qmpb	206
-钢窗	qmpw	265
 钢铸	qmqd	177
 钢针	qmqf	315
 铅印	qmqg	118
@@ -38900,6 +38878,7 @@ encoder:         #造词规则
 标准	sfuw	833
 杳无音讯	sfuy	110
 村姑	sfvd	164
+甄嬛	sfvl	110
 标段	sfwd	129
 棱	sfwt	11
 标价	sfww	325
@@ -40730,8 +40709,6 @@ encoder:         #造词规则
 盘腿	teev	101
 筋脉	teey	383
 透支	tefc	290
-航运	tefc	290
-船运	tefc	290
 透露	tefk	619
 秀场	tefn	365
 愁肠寸断	tefo	110
@@ -41683,7 +41660,7 @@ encoder:         #造词规则
 稍等	titf	340
 衍生	titg	427
 稍息	tith	452
-稍稍	titi	250
+稍稍	titi	210
 利滚利	titj	110
 稍微	titm	468
 秒	titt	11
@@ -44026,7 +44003,6 @@ encoder:         #造词规则
 斗篷	uftt	158
 斗笠	uftu	137
 半老徐娘	uftv	110
-装入	ufty	269
 闭关	ufud	168
 壮志凌云	ufuf	110
 装病	ufug	439
@@ -44060,7 +44036,6 @@ encoder:         #造词规则
 壮族	ufyt	367
 半夜	ufyw	439
 背井离乡	ufyx	110
-斗方	ufyy	249
 美工	ugaa	429
 羡慕	ugaj	466
 病菌	ugal	313
@@ -45162,8 +45137,6 @@ encoder:         #造词规则
 猷	usgd	11
 尊	usgf	11
 酋	usgf	11
-亲王	usgg	177
-新政	usgh	435
 闲事	usgk	168
 尊严	usgo	384
 遒	usgp	11
@@ -45255,7 +45228,6 @@ encoder:         #造词规则
 新娘	usvy	505
 凇	uswc	11
 遵命	uswg	139
-新修	uswh	179
 亲爹	uswq	692
 装模作样	usws	110
 新任	uswt	153
@@ -46504,6 +46476,7 @@ encoder:         #造词规则
 舅子	vlbb	131
 巡逻队	vlbw	110
 姻	vldy	11
+嬛	vlge	11
 邋遢	vljn	166
 舅	vllb	11
 邋	vlqp	11
@@ -47028,6 +47001,7 @@ encoder:         #造词规则
 忍住	vywy	360
 忍让	vyyh	331
 代工	waaa	265
+借荐	waad	240
 代劳	waap	700
 袋子	wabb	296
 供职	wabk	119
@@ -47429,7 +47403,6 @@ encoder:         #造词规则
 优化	wdwx	635
 优级	wdxe	509
 估计	wdyf	590
-做庄	wdyf	437
 做主	wdyg	365
 仗义	wdyq	206
 伏魔	wdys	143
@@ -48692,12 +48665,9 @@ encoder:         #造词规则
 伯母	wrxg	135
 俯拾皆是	wrxj	110
 坐失良机	wrys	110
-体式	wsaa	754
-何其	wsad	270
 何苦	wsad	233
 佳木斯	wsad	110
 命根子	wsbb	110
-体院	wsbp	111
 体能	wsce	282
 休矣	wsct	165
 体验	wscw	689
@@ -50282,10 +50252,9 @@ encoder:         #造词规则
 约瑟夫	xgfw	110
 线形	xgga	291
 纯正	xggh	362
-纯平	xggu	254
+纯平	xggu	154
 线上	xghh	443
 纯洁	xgif	385
-线虫	xgjh	732
 绠	xgjq	11
 线路	xgkh	595
 缰	xglg	11
