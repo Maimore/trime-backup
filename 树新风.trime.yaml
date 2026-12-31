@@ -153,25 +153,25 @@ window:
 
 #工具栏
 tool_bar:
-  button_spacing: 15 #按钮间距
+  button_spacing: 14 #按钮间距
   button_font: [iconfont.ttf] #按钮字体
   back_style: "ic@arrow-left" #返回按钮样式
 #左侧固定主按钮
   primary_button:
     background:  #背景样式设置
-      type: rectangle #高亮形状(可选:circle|rectangle)
+      type: circle #高亮形状(可选:circle|rectangle)
       corner_radius: 40 #圆角半径
       normal: *透明 #正常状态背景颜色
       highlight: *浅灰 #高亮状态背景色
-      vertical_inset: 4 #垂直方向内缩量
-      horizontal_inset: 0 #水平方向内缩量
+      vertical_inset: 3 #垂直方向内缩量
+      horizontal_inset: 2 #水平方向内缩量
     foreground:  #前景内容设置
-      style: "" #（内置图标以ic@开头）前景样式为空，将显示为 action 的 label
-      # normal: *黑 #正常状态前景色
-      # highlight: *黑40% #高亮状态前景色
-      # padding: 0 #前景内容与背景边界的内边距
-      font_size: 24 #字体尺寸
-    size: [35, 35] #视图组件整体宽高
+      style: "" #（空，将显示为 action 的 label）
+      normal: *黑 #正常状态前景色
+      highlight: *黑 #高亮状态前景色
+      padding: 3 #前景内容与背景边界的内边距
+      font_size: 23 #字体尺寸
+    size: [36, 36] #视图组件整体宽高
     action: menu_keyboard #按钮点击事件
     long_press_action: Settings #按钮长按事件
 
@@ -179,47 +179,63 @@ tool_bar:
   hide: &hide
     background: 
       __include: /tool_bar/primary_button/background
-    foreground: {style: "ic@menu-down", font_size: 17}
-    size: [30, 35]
+    foreground: 
+      __include: /tool_bar/primary_button/foreground
+      style: "ic@menu-down"
+      font_size: 17
+    size: [35, 35]
     action: Hide
 #符号&扩展符号
   yingfu: &yingfu
     background: 
       __include: /tool_bar/primary_button/background
-    foreground: {font_size: 21}
+    foreground: 
+      __include: /tool_bar/primary_button/foreground
+      font_size: 21
     action: liquid_keyboard_ascii
     long_press_action: Keyboard_symbols
 #剪贴板
   clip: &clip
     background: 
       __include: /tool_bar/primary_button/background
-    foreground: {font_size: 21}
+    foreground: 
+      __include: /tool_bar/primary_button/foreground
+      font_size: 21
     action: clipboard_window
     long_press_action: draft
 #恢复
   redo: &redo
     background: 
       __include: /tool_bar/primary_button/background
-    foreground: {font_size: 20}
+    foreground: 
+      __include: /tool_bar/primary_button/foreground
+      font_size: 20
     action: redo
 #撤消
   undo: &undo
     background: 
       __include: /tool_bar/primary_button/background
-    foreground: {font_size: 20}
+    foreground: 
+      __include: /tool_bar/primary_button/foreground
+      font_size: 20
     action: undo
 #键盘布局&方案菜单
   layout: &layout
     background: 
       __include: /tool_bar/primary_button/background
-    foreground: {font_size: 23}
+    foreground: 
+      __include: /tool_bar/primary_button/foreground
+      font_size: 23
     action: Keyboard_layout
     long_press_action: Menu
 #中/英切换
   toggle: &toggle
     background: 
       __include: /tool_bar/primary_button/background
-    foreground: {style: "\uE076", font_size: 23}
+    foreground: 
+      __include: /tool_bar/primary_button/foreground
+      style: "\uE076"
+      font_size: 23
     action: Keyboard_ascii
 
 #右侧按钮列表（从右向左排列）
@@ -588,14 +604,14 @@ preset_keys:
   Keyboard_next: {label: 后退, functional: false, send: Eisu_toggle, select: .next}
   Keyboard_last: {label: 返回, functional: false, send: Eisu_toggle, select: .last}
   Keyboard_last_lock: {label: "\uE073", send: Eisu_toggle, select: .last_lock}
-  liquid_keyboard_exit: {label: "   \uE030   ", send: FUNCTION, command: liquid_keyboard, option: "-1"}
+  liquid_keyboard_exit: {label: "\uE030", send: FUNCTION, command: liquid_keyboard, option: "-1"}
+  liquid_keyboard_clipboard: {label: "\uE099", send: FUNCTION, command: "clipboard_window", option: '0'}
+  liquid_keyboard_tabs: {label: "\uE12f", send: FUNCTION, command: liquid_keyboard, option: "更多"}
+  liquid_keyboard_backspace: {label: "\uE040", repeatable: true, functional: false, slide_delete: false, send: BackSpace}
+  liquid_keyboard_return: {label: "\uE034", functional: false, send: Return} 
   liquid_keyboard_ascii: {label: "\uE018", send: FUNCTION, command: liquid_keyboard, option: "英文"}
-  liquid_keyboard_tabs: {label: "  \uE12f  ", send: FUNCTION, command: liquid_keyboard, option: "更多"}
   liquid_keyboard_symbollist: {label: 扩符, send: FUNCTION, command: liquid_keyboard, option: "扩符"}
-  liquid_keyboard_backspace: {label: "   \uE040   ", repeatable: true, functional: true, slide_delete: false, send: BackSpace}
-  liquid_keyboard_return: {label: "   \uE034   ", functional: false, send: Return} 
-  liquid_keyboard_clipboard: {label: "   \uE099   ", send: FUNCTION, command: "clipboard_window", option: '0'}
-  menu_keyboard: {label: "\uE03E", send: FUNCTION, command: menu_keyboard}
+  menu_keyboard: {label: "\uE03F", send: FUNCTION, command: menu_keyboard}
   clipboard_window: {label: "\uE099", send: FUNCTION, command: "clipboard_window", option: '0'} #0剪贴板
   favorites: {label: "\uE099", send: FUNCTION, command: "clipboard_window", option: '1'} #1收藏夹
   draft: {label: "\uE1A9", send: FUNCTION, command: "clipboard_window", option: '2'} #2草稿箱
@@ -639,7 +655,7 @@ preset_keys:
 #trime命令
   ChineseDate: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese |U({生肖})年MMMd\n|{节气} {三伏}{数九}\n|{倒计时中国}{中国节日}"}
   ChineseTime: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese {时辰}时{刻}|{更点}"}
-  Date: {label: 日期, send: FUNCTION, command: date, option: "zh_CN@calendar=gregorian y年M月d日 EEEE | {倒计时外国}{外国节日}"} 
+  Date: {label: 日期, send: FUNCTION, command: date, option: "zh_CN@calendar=gregorian |y年M月d日 EEEE\n|{倒计时外国}{外国节日}"} 
   # Date: {label: 日期, send: FUNCTION, command: date, option: "yyyy年MM月dd日"}
   Time: {label: 时间, send: FUNCTION, command: date, option: "HH:mm"} #a hh ss S
   TrimeApp: {label: "\uE03E", send: FUNCTION, command: run, option: "com.osfans.trime.tree"} #運行程序: run 包名

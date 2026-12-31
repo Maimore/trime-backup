@@ -48,6 +48,8 @@ engine:
     - lua_filter@*single_char_filter    #候选单字
     - lua_filter@*super_sequence*F   #手动调频
     - simplifier                      #用字转换
+    # - js_filter@code_hint            #注释
+    # - js_filter@freq_boost           #自动调频
     - uniquifier                     #过滤重复候选
 
 
@@ -68,11 +70,25 @@ speller:
 translator:
   dictionary: pinyin
   db_class: tabledb  #开启后生成*.txt,无法使用同步
-  spelling_hints: 16 # ～字以內候選標註完整帶調拼音
+  spelling_hints: 16 # ～字以內候選標註完整拼音
+  # comment_format:
+    # - xform/^/拼 /
   preedit_format:
     - xform/([nl])v/$1ü/
     - xform/([nl])ue/$1üe/
     - xform/([jqxy])v/$1u/
+
+# code_hint:        #注释
+  # reverse: wubi86
+  # separator: " "
+  # prefix: "形 "
+  # suffix: ""
+  # max_input: 10
+  # overwrite: true
+
+# freq_boost:       #自动调频
+  # limit: 5
+  # words: true
 
 # reverse_lookup:
   # dictionary: stroke

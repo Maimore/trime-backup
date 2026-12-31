@@ -1,0 +1,24 @@
+# Rime table
+#@/db_name	pinyin
+#@/db_type	tabledb
+#@/rime_version	1.17.0
+#@/tick	24
+标点	biao dian	2
+不	bu	1
+方案	fang an	1
+跟随	gen sui	1
+很	hen	1
+后	hou	1
+键	jian	0
+九	jiu	0
+开户	kai hu	1
+且	qie	3
+切	qie	1
+适合	shi he	0
+所有	suo you	1
+同文	tong wen	1
+同文不适合九键	tong wen bu shi he jiu jian	1
+文	wen	1
+英文	ying wen	1
+正常	zheng chang	1
+注释	zhu shi	1

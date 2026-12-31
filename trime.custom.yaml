@@ -1,0 +1,14 @@
+# Trime custom settings
+# encoding: utf-8
+
+patch:
+  style/+:
+    key_border: 1 #边框宽度
+    keyboard_padding_bottom: 15  #竖屏底边距
+    horizontal_gap: 5 #键水平间距
+    vertical_gap: 5 #键盘行距
+  preset_color_schemes/default/+:
+    key_border_color: 0xff000000 #按键边框
+  preset_keys/space/+:
+    label: "——"
+  # "preset_keyboards/qwerty/keys/@36/composing": Escape

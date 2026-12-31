@@ -28,9 +28,9 @@ switches:
   - name: _linear            #候选滑动方向
     states: [纵, 横]
     reset: 1
-  - name: 86wubi_spelling   #拆分提示开关
-    states: [入, 八]
-    reset: 0
+  # - name: 86wubi_spelling   #拆分提示开关
+    # states: [入, 八]
+    # reset: 0
   # - name: charset_filter     #常用字滤镜
     # states: [常, 扩]
     # reset: 0
@@ -60,13 +60,15 @@ engine:    #引擎
     - script_translator   #音节码表翻译器（双键调频需用）
     - table_translator   #码表翻译器（模糊键无法调频，此项禁用时翻译器多项配置将失效）
   filters:                #过滤器
-    # - lua_filter@*chars_filter       #字符集过滤
-    - lua_filter@*short_code_filter    #过滤短码残留
-    - lua_filter@*single_char_filter    #候选单字
-    - lua_filter@*super_sequence*F   #手动调频
-    - simplifier         #用字转换
-    - simplifier@86wubi_spelling
-    - uniquifier        #过滤重复候选
+    # - lua_filter@*chars_filter      #字符集过滤
+    - lua_filter@*short_code_filter   #过滤短码残留
+    - lua_filter@*single_char_filter   #候选单字
+    - lua_filter@*super_sequence*F  #手动调频
+    - simplifier                     #用字转换
+    - simplifier@86wubi_spelling    #拆分滤镜
+    # - js_filter@code_hint            #注释
+    # - js_filter@freq_boost           #自动调频
+    - uniquifier                    #候选去重
 
 speller:                    #拼写处理器
   alphabet: yxwvutsrqponmlkjihgfedcba  #输入码
@@ -90,8 +92,8 @@ speller:                    #拼写处理器
     - derive/n/b/
     # - xlit/qwertyuiopasdfghjkzxcvbn/qqeettuuooaaddggjjxxccbb
 
-translator:                     #编码翻译器
-  dictionary: wubi86          #翻译器调取词典
+translator:                    #编码翻译器
+  dictionary: wubi86          #主词库
   prism: wubi86_double_key
   dynamic_frequency: true     #动态调频
   enable_completion: false     #自动补全
@@ -109,7 +111,6 @@ translator:                     #编码翻译器
   # comment_format:
     # - xform|~||       #去除逐码提示前的~
     # - xform|.*||       #清空编码提示
-
 
 reverse_lookup:             #反查翻译器
   dictionary: pinyin         #反查码表
@@ -134,6 +135,18 @@ simplifier:                  #用字转换
   tags: [abc, wubi] #可选[ abc, number, date, lunar, reverse, pinyin, wubi, stroke ]
   tips: all
 
+# code_hint:        #注释
+  # reverse: pinyin
+  # separator: " "
+  # prefix: "音 "
+  # suffix: ""
+  # max_input: 10
+  # overwrite: true
+
+# freq_boost:       #自动调频
+  # limit: 5
+  # words: true
+
 punctuator:                 #特殊字符
   import_preset: symbols
   digit_separator_action: commit  #数后标点直接上屏,可选raw(作为原始输入)none(忽略/不处理)
@@ -141,8 +154,8 @@ punctuator:                 #特殊字符
 
 key_binder:                #按键定义
   import_preset: default
-  bindings: 
-    - {when: has_menu, accept: '"', toggle: 86wubi_spelling}
+  # bindings: 
+    # - {when: has_menu, accept: '"', toggle: 86wubi_spelling}
 
 recognizer:         #处理特定规则的输入码
   import_preset: default

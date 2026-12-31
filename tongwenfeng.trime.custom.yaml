@@ -2,7 +2,7 @@
 # encoding: utf-8
 
 patch:
-  "preset_keyboards/default/label_transform": uppercase
+  # "preset_keyboards/default/label_transform": uppercase
   style/+:
     key_border: 1 #边框线宽
     keyboard_padding_bottom: 15 #竖屏底边距
