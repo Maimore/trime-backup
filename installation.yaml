@@ -1,9 +1,0 @@
-backup_config_files: true
-distribution_code_name: trime
-distribution_name: Trime
-distribution_version: "md3-1-20-g370281d7"
-install_time: "Tue Nov  3 09:01:44 2026"
-installation_id: "3e716052-849a-48c4-a59f-ecb3366a2532"
-rime_version: 1.19.0
-sync_dir: "/storage/emulated/0/Android/data/com.osfans.trime/files/rime/sync"
-update_time: "Thu Dec 31 09:29:32 2026"
