@@ -8770,7 +8770,6 @@ encoder:         #造词规则
 双人舞	cwrl	110
 难酬	cwsg	246
 皴	cwtc	11
-巴伐利亚	cwtg	110
 难处	cwth	146
 骄傲自满	cwti	110
 难得	cwtj	505
@@ -15937,7 +15936,6 @@ encoder:         #造词规则
 一下	gggh	561
 一天到晚	gggj	110
 至死不渝	gggi	110
-天下一家	gggp	110
 戋	gggt	11
 五毒	gggx	104
 五	gghg	11
@@ -16590,7 +16588,6 @@ encoder:         #造词规则
 更名	gjqk	409
 更多	gjqq	357
 更年	gjrh	444
-更近	gjrp	245
 更换	gjrq	581
 理想	gjsh	706
 理智	gjtd	215
@@ -19503,7 +19500,6 @@ encoder:         #造词规则
 法文	ifyy	272
 清蒸	igab	260
 清苦	igad	148
-清雅	igah	240
 浅薄	igai	171
 浦东	igai	112
 沌	igbn	11
@@ -20460,7 +20456,6 @@ encoder:         #造词规则
 漏洞	inim	453
 潺潺	inin	216
 泥泞	inip	165
-漏光	iniq	354
 泥潭	inis	182
 泼洒	inis	544
 泥沼	iniv	193
@@ -27661,7 +27656,6 @@ encoder:         #造词规则
 网眼	mqhv	255
 飓	mqhw	11
 风尘	mqif	274
-风潮	mqif	325
 风波	mqih	426
 风水	mqii	428
 风沙	mqii	203
@@ -27991,7 +27985,6 @@ encoder:         #造词规则
 肉眼	mwhv	305
 内江	mwia	277
 内涵	mwib	490
-肉汁	mwif	185
 内测	mwim	362
 内分泌	mwin	110
 肉汤	mwin	115
@@ -28740,7 +28733,6 @@ encoder:         #造词规则
 戕	nhda	11
 奘	nhdd	11
 爿	nhde	11
-收存	nhdh	559
 收成	nhdn	211
 收服	nheb	181
 胥	nhef	11
@@ -29167,7 +29159,6 @@ encoder:         #造词规则
 发改委	nntv	110
 书签	nntw	622
 书稿	nnty	119
-书卷	nnud	733
 慢性病	nnug	110
 快意	nnuj	277
 局部	nnuk	530
@@ -29941,7 +29932,6 @@ encoder:         #造词规则
 以诚待人	nytw	110
 心系	nytx	228
 以往	nyty	550
-惊闻	nyub	187
 心痛	nyuc	453
 尽头	nyud	372
 心头	nyud	397
@@ -30807,30 +30797,27 @@ encoder:         #造词规则
 糖原	oydr	471
 炉膛	oyei	274
 煽动	oyfc	290
-煽起	oyfh	122
 糖块	oyfn	236
 炷	oygg	11
 炫目	oyhh	204
 炉具	oyhw	124
 糖水	oyii	210
-炉温	oyij	275
 粮油	oyim	396
-米汤	oyin	797
+米汤	oyin	117
 炫耀	oyiq	375
 米酒	oyis	231
-糖果	oyjs	467
+糖果	oyjs	167
 粮田	oyll	277
 炕	oymn	11
 煸	oyna	11
 煽情	oyng	205
-糖尿	oyni	733
 煽	oynn	11
 炉	oynt	11
-米尺	oyny	621
+米尺	oyny	121
 燮	oyoc	11
 炉灶	oyof	126
-糖精	oyog	559
-炉火	oyoo	665
+糖精	oyog	159
+炉火	oyoo	165
 米粒	oyou	198
 米粉	oyow	279
 糖衣炮弹	oyox	110
@@ -32465,7 +32452,6 @@ encoder:         #造词规则
 禊	pydd	11
 祷	pydf	11
 祜	pydg	11
-神威	pydg	261
 祖辈	pydj	841
 礼成	pydn	253
 祝愿	pydr	396
@@ -33310,7 +33296,6 @@ encoder:         #造词规则
 乐此不疲	qhgu	110
 外皮	qhhc	240
 外汇	qhia	255
-外泄	qhia	245
 锦上添花	qhia	110
 外滩	qhic	259
 鱼目混珠	qhig	110
@@ -34358,7 +34343,6 @@ encoder:         #造词规则
 独裁	qtfa	289
 独霸	qtfa	162
 猛地	qtfb	370
-狮城	qtfd	153
 猿	qtfe	11
 犴	qtfh	10
 钎	qtfh	11
@@ -34502,7 +34486,6 @@ encoder:         #造词规则
 猜透	qtte	440
 独行	qttf	163
 逛街	qttf	454
-独生	qttg	220
 独自	qtth	649
 独处	qtth	311
 狐臭	qtth	219
@@ -38967,12 +38950,10 @@ encoder:         #造词规则
 醵	sghe	10
 西	sghg	11
 醒目	sghh	388
-配上	sghh	388
-西点	sghk	325
-酣战	sghk	325
+西点	sghk	125
+酣战	sghk	125
 西餐	sghq	430
-酣睡	sght	667
-本港	sgia	270
+酣睡	sght	167
 西汉	sgic	223
 西湖	sgid	442
 本溪	sgie	271
@@ -39995,7 +39976,6 @@ encoder:         #造词规则
 樟木	suss	106
 榜样	susu	371
 机关枪	susw	110
-校核	susy	443
 榇	susy	11
 校长	suta	515
 样片	suth	164
@@ -40661,7 +40641,6 @@ encoder:         #造词规则
 生辰八字	tdwp	110
 短途	tdwt	202
 矫健	tdwv	176
-乱伦	tdww	356
 敌人	tdww	484
 甜食	tdwy	217
 短信	tdwy	714
@@ -42758,7 +42737,6 @@ encoder:         #造词规则
 和盘托出	ttrb	110
 竹排	ttrd	332
 特种兵	ttrg	110
-笑看	ttrh	397
 稀稀拉拉	ttrr	110
 笔挺	ttrt	127
 徇私舞弊	ttru	110
@@ -43230,7 +43208,6 @@ encoder:         #造词规则
 秋高气爽	tyrd	110
 簇拥	tyre	156
 往后	tyrg	351
-往年	tyrh	398
 入手	tyrt	612
 自主权	tysc	110
 稿酬	tysg	168
@@ -43605,7 +43582,6 @@ encoder:         #造词规则
 判断	udon	749
 着火	udoo	278
 着迷	udop	315
-头炮	udoq	264
 关灯	udos	521
 养料	udou	120
 凑数	udov	296
@@ -44358,7 +44334,6 @@ encoder:         #造词规则
 头晕眼花	ujha	110
 头晕目眩	ujhh	110
 音频	ujhi	531
-童贞	ujhm	371
 赣江	ujia	492
 音源	ujid	391
 意淫	ujie	168
@@ -46652,7 +46627,6 @@ encoder:         #造词规则
 忍饥挨饿	vqrq	110
 婚配	vqsg	600
 婚检	vqsw	870
-婚生	vqtg	463
 如鱼得水	vqti	110
 婚前	vque	347
 婚姻	vqvl	646
@@ -48605,7 +48579,6 @@ encoder:         #造词规则
 父母	wqxg	663
 僧多粥少	wqxi	110
 低度	wqya	632
-低语	wqyg	217
 低调	wqym	434
 仰望	wqyn	563
 侈谈	wqyo	144
@@ -49593,7 +49566,6 @@ encoder:         #造词规则
 瓴	wycn	11
 翎	wycn	11
 令	wycu	11
-偏大	wydd	189
 含有	wyde	612
 仿古	wydg	286
 依存	wydh	498
@@ -49616,7 +49588,6 @@ encoder:         #造词规则
 领域	wyfa	677
 领地	wyfb	308
 信封	wyff	323
-焦土	wyff	626
 领土	wyff	314
 仿真	wyfh	453
 住址	wyfh	346
@@ -49798,8 +49769,6 @@ encoder:         #造词规则
 伪造	wytf	500
 停靠	wytf	450
 今生	wytg	471
-信笺	wytg	164
-偏重	wytg	286
 住处	wyth	327
 信息	wyth	676
 储备	wytl	499
@@ -52841,7 +52810,6 @@ encoder:         #造词规则
 雇佣	ynwe	319
 房舍	ynwf	130
 亡命	ynwg	255
-遍体	ynws	589
 记仇	ynwv	436
 记分	ynwv	151
 房价	ynww	493

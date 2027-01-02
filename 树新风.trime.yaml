@@ -408,7 +408,7 @@ preset_keyboards:
       - {click: ",", label: " ，️", swipe_up: "?", width: 14, key_text_size: 18}
       - {click: space, width: 42}
       - {click: ".", label: " 。", swipe_up: "!", width: 14, key_text_size: 18}
-      - {click: Return, popup: [Theme_settings, set_theme, Keyboard_floating], width: 16, __include: /blue_key}
+      - {click: Return, popup: [edit_dict, edit_theme, edit_schema, Theme_settings, set_theme, Keyboard_floating], width: 16, __include: /blue_key}
     name: "五笔86双键"
 
   pinyin_jiugong:
@@ -653,7 +653,7 @@ preset_keys:
   pinyin_jiugong_scheme: {label: "\uE10E", send: Shift+Control+9}  #一键切九宫拼音方案
 
 #trime命令
-  ChineseDate: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese |U({生肖})年MMMd\n|{节气} {三伏}{数九}\n|{倒计时中国}{中国节日}"}
+  ChineseDate: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese |U({生肖})年MMMd\n|{节气}{三伏}{数九}\n|{倒计时中国}{中国节日}"}
   ChineseTime: {label: 农历, send: FUNCTION, command: date, option: "zh_CN@calendar=chinese {时辰}时{刻}|{更点}"}
   Date: {label: 日期, send: FUNCTION, command: date, option: "zh_CN@calendar=gregorian |y年M月d日 EEEE\n|{倒计时外国}{外国节日}"} 
   # Date: {label: 日期, send: FUNCTION, command: date, option: "yyyy年MM月dd日"}
@@ -671,7 +671,7 @@ preset_keys:
   WebSearch: {label: 搜索網頁, send: FUNCTION, command: web_search, option: "%4$s"} #搜索，其他view、dial、edit、search等intent，參考安卓的intent文檔：https://developer.android.com/reference/android/content/Intent.html
   Nightly: {label: "\uE5F3", send: FUNCTION, command: run, option: "https://github.com/osfans/trime/releases/tag/nightly"} #夜版
   Netdisk: {label: "\uE142", send: FUNCTION, command: run, option: "http://trime365.ysepan.com"} #网盘
-  Bing: {label: "\uE1A2", send: FUNCTION, command: run, option: "http://cn.bing.com/search?q=%s"} 
+  Bing: {label: "\uE1A2", send: FUNCTION, command: run, option: "http://cn.bing.com/search?q=%3$s"} # %3$s 选中的文本，%4$s 光标前全文
   Hand_writing: {label: "\uE05A", send: FUNCTION, command: run, option: "https://chinesehandwritinggpt.com/zhs"} #必应
   MT: {label: "\uE67B", send: FUNCTION, command: run, option: "bin.mt.plus"} #MT管理器
   File_explorer: {label: "\uE67C", send: FUNCTION, command: run, option: "com.android.fileexplorer"}
@@ -683,6 +683,11 @@ preset_keys:
   # Taobao: {label: "\uE642", send: FUNCTION, command: run, option: "com.taobao.taobao"} 
   zitie: {label: "\uE06A", send: FUNCTION, command: run, option: "https://zitief37ffc6faa.app.workbuddy.host/zitie/index.html?v=1790926523796"}
   huibao: {label: "\uE05F", send: FUNCTION, command: run, option: "https://aca04846fe96057ba.app.workbuddy.host/?sharecode=Y56FUZ5YW3"}
+  edit_dict: {label: "\uE12D", send: FUNCTION, command: edit, option: "wubi86.dict.yaml"}
+  edit_theme: {label: "\uE136", send: FUNCTION, command: edit, option: "树新风.trime.yaml"}
+  edit_schema: {label: "\uE129", send: FUNCTION, command: edit, option: "wubi86_double_key.schema.yaml"}
+
+  
   
 #扩展符号
   符号: {text: '{Escape}/fh', label: 符号, functional: false}
